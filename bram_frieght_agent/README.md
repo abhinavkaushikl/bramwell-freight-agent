@@ -22,6 +22,7 @@ Switch the role selector to *Pieter* to act on escalations. Approve email 01 to 
 
 ### Live Claude extraction
 Put `ANTHROPIC_API_KEY=...` in `.env` (see `.env.example`; `.env` is git-ignored). With a key the reader calls Claude live.
+Test the configured key and model with one small API call using `npm run test:anthropic`.
 `npm run record` re-records `evals/fixtures/*.json` from live output (the checked-in fixtures are **hand-authored** from the
 emails and the slip, marked as such in `meta`, so tests run offline and deterministically).
 Command-line batch without the UI: `npm run batch`.

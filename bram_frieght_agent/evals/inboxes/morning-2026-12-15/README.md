@@ -6,7 +6,7 @@ The inbox covers the cases the first one (`data/inbox`) leaves to unit tests: ex
 
 | Folder / file | What |
 |---|---|
-| `inbox/email-101…118.txt`, `inbox/attachments/` | The emails: read these first. Attachments: a PNG photo of a loading list, a text PDF delivery order and a `.docx` (unsupported). |
+| `inbox/email-101…121.txt`, `inbox/attachments/` | The emails: read these first. Attachments: a PNG photo of a loading list, a text PDF delivery order and a `.docx` (unsupported). Emails 119–121 are extra manual-test inputs, outside the 18-email baseline above. |
 | `fixtures/` | Hand-authored Shipment Reader output for recorded mode (each value is quoted from its source). |
 | `expected.json` | The outcome the rules must reach for every request. `apps/api/test/morning-inbox-2026-12-15.test.ts` asserts it. |
 | `accounts.csv`, `existing-bookings.json` | Reference data (copy of `data/`). |
@@ -53,6 +53,7 @@ After the batch: **5 Awaiting approval · 7 Dispatcher review · 3 Needs informa
 
 ### Things to try in the workflow (checked against the orchestrator)
 - **Approve 101, 102, 113 #1 and #2** → each becomes Confirmed with an RG-BK id. Run the morning batch again → 0 processed, 18 skipped (same content is never processed twice).
+- **120**: clean live-reader test; expected to produce one request for approval. **121**: missing gross weight; expected to request more information. These are new inputs; rerunning the batch after processing them will skip them.
 - **106**: **Correct** the gross weight (e.g. `9950 kg`) → Awaiting approval → approve → Confirmed.
 - **112**: **Correct** the account (`account_id`, e.g. RG-ACC-3048) → Awaiting approval.
 - **104 / 103**: as **Pieter**, release → Awaiting approval; a dispatcher must still approve. Note: approving the released **103 (24,001 kg) comes back REJECTED** from the simulated RouteGrid, which refuses loads over 24,000 kg. That is a correct, visible failure, not a booking.

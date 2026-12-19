@@ -9,6 +9,7 @@
     "test": "npm run test -w apps/api",
     "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
     "record": "npm run record -w apps/api",
+    "test:anthropic": "npm run test:anthropic -w apps/api",
     "batch": "npm run batch -w apps/api"
   },
   "devDependencies": {

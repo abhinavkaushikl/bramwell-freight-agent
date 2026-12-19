@@ -8,6 +8,7 @@
     "start": "tsx src/api/server.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
+    "test:anthropic": "tsx scripts/testAnthropic.ts",
     "record": "tsx scripts/record.ts",
     "batch": "tsx scripts/runBatch.ts"
   },

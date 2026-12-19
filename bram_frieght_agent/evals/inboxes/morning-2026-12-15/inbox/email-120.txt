@@ -1,0 +1,19 @@
+From: Mikko Laine <export@boreal-timber.fi>
+To: dispatch@bramwellfreight.example
+Date: Sat, 19 Dec 2026 10:30:00 +0100
+Subject: Booking request BT-120 Turku to Stockholm
+
+Hello dispatch,
+
+Please book one truck for the following shipment.
+
+Pickup: Tuesday 2026-12-22, 12:00-15:00
+       Varastokatu 8, 20100 Turku, FI
+Delivery: Wednesday 2026-12-23
+          Terminal 2, Frihamnsgatan 18, 115 56 Stockholm, SE
+Cargo: 8 pallets of wooden display stands, 6,400 kg gross
+Purchase order: PO-BT-120
+
+Best regards,
+Mikko Laine
+Boreal Timber Oy
