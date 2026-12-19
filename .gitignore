@@ -1,0 +1,12 @@
+# Keep API keys and local environment files out of git and hand-in archives.
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+build/
+.next/
+.vite/
+.DS_Store
+*.log

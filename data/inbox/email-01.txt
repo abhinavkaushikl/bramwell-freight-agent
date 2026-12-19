@@ -1,0 +1,20 @@
+From: orders@kestrel-beverages.nl
+To: dispatch@bramwellfreight.example
+Date: Mon, 14 Dec 2026 07:12:00 +0100
+Subject: Truck booking Rotterdam -> Grosswallstadt (16 Dec)
+
+Hi Bramwell team,
+
+Please book one truck for the following shipment:
+
+Pickup: Wednesday 2026-12-16, 08:00-12:00
+        Waalhaven Oostzijde 88, 3087 BM Rotterdam, NL
+Delivery: Thursday 2026-12-17
+          Industriering 14, 63868 Grosswallstadt, DE
+Cargo: 12 pallets of bottled mineral water, 8,400 kg gross.
+
+Note for driver: tail lift required at delivery (no loading ramp on site).
+
+Thanks,
+Sanne de Vries
+Kestrel Beverages BV

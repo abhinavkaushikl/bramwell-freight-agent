@@ -1,0 +1,16 @@
+From: orders@kestrel-beverages.nl
+To: dispatch@bramwellfreight.example
+Date: Mon, 14 Dec 2026 08:57:00 +0100
+Subject: FW: Rotterdam -> Düsseldorf (15 Dec)
+
+Hi team,
+
+Re-sending our request from Friday just in case it didn't come through before the weekend:
+
+Pickup: 15 Dec 2026, 08:00-12:00 at Waalhaven Oostzijde 88, 3087 BM Rotterdam
+Delivery: 16 Dec 2026 at Gewerbestr. 19, 40235 Düsseldorf
+Cargo: 15 pallets of sparkling water, 10,500 kg.
+
+Best,
+Sanne de Vries
+Kestrel Beverages BV

@@ -1,0 +1,45 @@
+From: logistics@veldman-mfg.be
+To: dispatch@bramwellfreight.example
+Date: Mon, 14 Dec 2026 07:45:00 +0100
+Subject: RE: RE: FW: Week 51 transport // Veldman Polymers
+
+Hi,
+
+Sorry for the back and forth — final schedule confirmed below, please book this one:
+
+Pickup: 2026-12-18 (07:00-11:00) at Scheldelaan 410, 2040 Antwerp, BE
+Delivery: 2026-12-19 at Rue de l'Industrie 44, 59000 Lille, FR
+Cargo unchanged: 16 pallets of polymer resin pellets, 12,400 kg.
+
+Our security desk will text the gate PIN to the driver before arrival.
+
+Thanks,
+Joris Peeters
+Veldman Polymers Manufacturing BV
+
+> -----Original Message-----
+> From: logistics@veldman-mfg.be
+> Date: Fri, 11 Dec 2026 15:10:00 +0100
+> Subject: RE: FW: Week 51 transport // Veldman Polymers
+>
+> Quick update on the request below: the Lyon plant is closed for maintenance, so delivery
+> moves to Lille (Rue de l'Industrie 44, 59000 Lille, FR). Pickup shifts to 2026-12-17.
+> Everything else stays the same.
+>
+> > -----Original Message-----
+> > From: logistics@veldman-mfg.be
+> > Date: Thu, 10 Dec 2026 11:04:00 +0100
+> > Subject: FW: Week 51 transport // Veldman Polymers
+> >
+> > Hi dispatch,
+> >
+> > We need a truck next week:
+> > Pickup: 2026-12-16 at Scheldelaan 410, 2040 Antwerp, BE
+> > Delivery: 2026-12-17 at 12 Rue Marius Berliet, 69008 Lyon, FR
+> > Cargo: 16 pallets of polymer resin pellets, 12,400 kg.
+> >
+> > Please put our purchase order PO-88412 on the booking paperwork.
+> >
+> > Regards,
+> > Joris Peeters
+> > Veldman Polymers Manufacturing BV

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "builder_grade": {
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/.builder-grade/mcp/server.ts",
+        "--platform",
+        "cursor"
+      ]
+    }
+  }
+}

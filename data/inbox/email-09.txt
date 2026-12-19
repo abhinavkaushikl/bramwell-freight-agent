@@ -1,0 +1,19 @@
+From: logistics@rhenish-packaging.de
+To: dispatch@bramwellfreight.example
+Date: Mon, 14 Dec 2026 09:10:00 +0100
+Subject: Booking Cologne -> Strasbourg (17 Dec)
+Attachment: attachments/slip-4821.png
+
+Hi Bramwell dispatch,
+
+Please book a truck for us:
+
+Pickup: 2026-12-17, 08:00-12:00 at Industriestrasse 52, 50735 Cologne, DE
+Delivery: 2026-12-18 at Rue de la Gare 14, 67000 Strasbourg, FR
+
+Exact cargo description, pallet count, gross weight, and handling note are on the attached
+loading slip photo (attachments/slip-4821.png) — our dock scale only prints paper tickets.
+
+Thanks,
+Martin Weber
+Rhenish Packaging GmbH

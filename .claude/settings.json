@@ -1,0 +1,7 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "node .builder-grade/mcp/statusline.ts",
+    "refreshInterval": 10
+  }
+}

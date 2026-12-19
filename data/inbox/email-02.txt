@@ -1,0 +1,23 @@
+From: orders@kestrel-beverages.nl
+To: dispatch@bramwellfreight.example
+Date: Mon, 14 Dec 2026 07:28:00 +0100
+Subject: Two trucks needed on 17 Dec from Rotterdam
+
+Hi team,
+
+We need two separate trucks collecting on Thursday 2026-12-17 from our Rotterdam depot
+(Waalhaven Oostzijde 88, 3087 BM Rotterdam, NL):
+
+Truck 1:
+- Delivery: 2026-12-18 at Hanauer Landstrasse 291, 60314 Frankfurt am Main, DE
+- Cargo: 14 pallets of bottled mineral water, 9,800 kg
+
+Truck 2:
+- Delivery: 2026-12-18 at Avenue du Port 86C, 1000 Brussels, BE
+- Cargo: 10 pallets of bottled mineral water, 7,000 kg
+
+Please send both booking references once confirmed.
+
+Best,
+Sanne de Vries
+Kestrel Beverages BV

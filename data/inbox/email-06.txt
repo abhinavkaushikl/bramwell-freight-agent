@@ -1,0 +1,18 @@
+From: dispatch@alder-industrial.de
+To: dispatch@bramwellfreight.example
+Date: Mon, 14 Dec 2026 08:31:00 +0100
+Subject: Transport Dortmund -> Stuttgart (17 Dec)
+
+Hello Bramwell team,
+
+Please book a full truck for Thursday:
+
+Pickup: 2026-12-17 at Westfalendamm 190, 44141 Dortmund, DE (from 06:00)
+Delivery: 2026-12-18 at Heilbronner Strasse 86, 70191 Stuttgart, DE
+Cargo: 24 pallets of industrial backup battery units (lithium-ion, UN 3481), 25.4 t gross.
+
+The consignee receiving bay closes at 15:00.
+
+Regards,
+Katrin Becker
+Alder Industrial Components GmbH

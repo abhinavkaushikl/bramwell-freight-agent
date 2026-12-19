@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "builder_grade": {
+      "command": "node",
+      "args": [
+        ".builder-grade/mcp/server.ts",
+        "--platform",
+        "claude-code"
+      ]
+    }
+  }
+}

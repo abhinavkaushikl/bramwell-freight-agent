@@ -1,0 +1,16 @@
+From: ap@veldman-mfg.be
+To: dispatch@bramwellfreight.example
+Date: Mon, 14 Dec 2026 08:19:00 +0100
+Subject: Payment reminder — Invoice INV-2026-4410
+
+Dear Sir or Madam,
+
+Our records show invoice INV-2026-4410 (dated 2026-11-30) for 3,120.00 EUR is still open.
+This invoice covers the completed transports of 2026-11-18 (Antwerp -> Lille, 14 pallets)
+and 2026-11-25 (Antwerp -> Rotterdam, 10 pallets).
+
+Please confirm the payment date or forward this message to your accounts payable team.
+
+Kind regards,
+Accounts Receivable
+Veldman Polymers Manufacturing BV
