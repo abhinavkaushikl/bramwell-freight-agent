@@ -29,6 +29,11 @@ export interface AppConfig extends AppConfigView {
   reconcileDelayMs: number;
   rateLimitPerMinute: number;
   port: number;
+  /** Communication Centre. AI reply drafting is a second LLM use, so it is off until someone turns it on (interim default). */
+  aiDrafting: "off" | "live";
+  /** Only "outbox" exists: replies are stored, never delivered, until an email transport is connected. */
+  mailTransport: "outbox";
+  mailFromAddress: string | undefined;
 }
 
 export function loadConfig(overrides: Partial<AppConfig> = {}): AppConfig {
@@ -58,6 +63,9 @@ export function loadConfig(overrides: Partial<AppConfig> = {}): AppConfig {
     reconcileDelayMs: Number(process.env.RECONCILE_DELAY_MS ?? 1500),
     rateLimitPerMinute: Number(process.env.ROUTEGRID_RATE_LIMIT ?? 18), // contract: 20/min, keep margin
     port: Number(process.env.PORT ?? 3001),
+    aiDrafting: pick("AI_DRAFTING", ["off", "live"] as const, "off"),
+    mailTransport: "outbox",
+    mailFromAddress: process.env.MAIL_FROM_ADDRESS || undefined,
   };
   return { ...base, ...overrides };
 }

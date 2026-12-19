@@ -63,7 +63,7 @@ export class EvalRunner {
   private reader(kind: "recorded" | "live"): ShipmentReader {
     if (kind === "live") {
       if (!this.base.anthropicApiKey) throw new Error("Live reader needs ANTHROPIC_API_KEY");
-      return new ClaudeShipmentReader(this.base.anthropicApiKey, this.base.model);
+      return new ClaudeShipmentReader(this.base.anthropicApiKey, this.base.model, 2, "eval"); // tagged so the Operations Monitor leaves eval traffic out
     }
     return new RecordedShipmentReader(this.base.fixturesDir);
   }

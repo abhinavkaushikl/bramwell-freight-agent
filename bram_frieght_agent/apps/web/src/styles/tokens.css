@@ -1,4 +1,4 @@
-/* Design tokens – Bramwell. Warm neutrals, graphite, one restrained orange. Two hand-tuned themes. */
+/* Design tokens – Bramwell. Warm off-white neutrals, graphite, one restrained lavender/violet accent. Two hand-tuned themes. */
 :root {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
@@ -9,38 +9,50 @@
   --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 22px; --r-pill: 999px;
   --dur-fast: 140ms; --dur-base: 220ms; --dur-slow: 380ms; --dur-count: 900ms;
   --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-in-out: cubic-bezier(.65, 0, .35, 1); --ease-spring: cubic-bezier(.34, 1.2, .64, 1);
-  --sidebar-w: 236px; --sidebar-w-collapsed: 72px;
+  --sidebar-w: 248px; --topbar-h: 60px; --fs-display: 26px; --sidebar-w-collapsed: 72px;
   --blur: saturate(180%) blur(22px);
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f5f4f1; --bg-tint: radial-gradient(1200px 600px at 85% -10%, rgba(232,119,46,.06), transparent 60%);
+  --bg: #f7f6f3; --bg-tint: radial-gradient(1100px 560px at 90% -12%, rgba(124,99,230,.07), transparent 62%), radial-gradient(900px 500px at -10% 110%, rgba(124,99,230,.04), transparent 60%);
   --surface: #ffffff; --surface-2: #faf9f7; --surface-3: #f0efeb; --hover: rgba(30,28,24,.045); --active: rgba(30,28,24,.075);
   --glass: rgba(255,255,255,.66); --glass-border: rgba(255,255,255,.7);
-  --line: rgba(30,28,24,.08); --line-strong: rgba(30,28,24,.14);
+  --line: rgba(30,28,24,.07); --line-strong: rgba(30,28,24,.13);
   --text: #1d1c1a; --text-2: #5f5c57; --text-3: #9a968f;
-  --accent: #d9661f; --accent-strong: #bf5612; --accent-soft: rgba(217,102,31,.1); --on-accent: #fff;
+  --accent: #6d55d6; --accent-strong: #5a43c2; --accent-soft: rgba(109,85,214,.09); --on-accent: #fff;
+  --accent-grad: linear-gradient(135deg, #8a74ef 0%, #6d55d6 100%); --accent-line: rgba(109,85,214,.28);
+  --highlight: rgba(109,85,214,.16); --highlight-strong: rgba(109,85,214,.32);
   --ok: #2f8a57; --ok-soft: rgba(47,138,87,.1); --warn: #b07613; --warn-soft: rgba(176,118,19,.11);
   --bad: #c2412d; --bad-soft: rgba(194,65,45,.09); --info: #4a6fa5; --info-soft: rgba(74,111,165,.1); --muted-soft: rgba(30,28,24,.06);
   --shadow-1: 0 1px 2px rgba(30,28,24,.04);
-  --shadow-2: 0 1px 2px rgba(30,28,24,.04), 0 12px 32px -12px rgba(30,28,24,.12);
+  --shadow-2: 0 1px 2px rgba(30,28,24,.035), 0 10px 30px -14px rgba(40,30,80,.12);
   --shadow-3: 0 30px 80px -20px rgba(30,28,24,.28);
   --scrim: rgba(245,244,241,.55);
+  /* charts – categorical slots validated (dataviz validate_palette, light on #fff: band, chroma, CVD, normal vision pass; slots 2–3 need labels/table, which every chart has) */
+  --series-1: #6d55d6; --series-2: #f47230; --series-3: #00b894;
+  --viz-grid: #ebe9e4; --viz-axis: #c9c5bd; --viz-label: #77736c; --viz-deemph: #bdb9b1; --viz-band: rgba(109,85,214,.08);
+  --delta-good: #287a4c; --delta-bad: #c2412d;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111110; --bg-tint: radial-gradient(1200px 600px at 85% -10%, rgba(240,138,72,.07), transparent 60%);
+  --bg: #111112; --bg-tint: radial-gradient(1100px 560px at 90% -12%, rgba(150,128,255,.08), transparent 62%), radial-gradient(900px 500px at -10% 110%, rgba(150,128,255,.04), transparent 60%);
   --surface: #1a1a19; --surface-2: #1f1f1d; --surface-3: #262624; --hover: rgba(255,250,240,.05); --active: rgba(255,250,240,.085);
   --glass: rgba(28,28,26,.62); --glass-border: rgba(255,250,240,.07);
   --line: rgba(255,250,240,.07); --line-strong: rgba(255,250,240,.13);
   --text: #f1efeb; --text-2: #a9a59e; --text-3: #75726c;
-  --accent: #f08a48; --accent-strong: #f7a46d; --accent-soft: rgba(240,138,72,.13); --on-accent: #1a1209;
+  --accent: #a593fa; --accent-strong: #bdb0ff; --accent-soft: rgba(165,147,250,.13); --on-accent: #15112b;
+  --accent-grad: linear-gradient(135deg, #b4a6ff 0%, #8c76f2 100%); --accent-line: rgba(165,147,250,.32);
+  --highlight: rgba(165,147,250,.22); --highlight-strong: rgba(165,147,250,.4);
   --ok: #5cc48a; --ok-soft: rgba(92,196,138,.12); --warn: #e0b04f; --warn-soft: rgba(224,176,79,.12);
   --bad: #ef7461; --bad-soft: rgba(239,116,97,.12); --info: #8fb0e0; --info-soft: rgba(143,176,224,.12); --muted-soft: rgba(255,250,240,.07);
   --shadow-1: 0 1px 0 rgba(255,250,240,.03) inset;
   --shadow-2: 0 1px 0 rgba(255,250,240,.04) inset, 0 16px 40px -16px rgba(0,0,0,.6);
   --shadow-3: 0 30px 90px -20px rgba(0,0,0,.75);
   --scrim: rgba(10,10,9,.55);
+  /* charts – dark steps selected and validated on #1a1a19 (all checks pass) */
+  --series-1: #9887ef; --series-2: #e76624; --series-3: #00a888;
+  --viz-grid: #2b2b29; --viz-axis: #474744; --viz-label: #8f8b84; --viz-deemph: #5f5c57; --viz-band: rgba(152,135,239,.12);
+  --delta-good: #5cc48a; --delta-bad: #ef7461;
 }
 :root { --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
 @media (prefers-reduced-motion: reduce) {

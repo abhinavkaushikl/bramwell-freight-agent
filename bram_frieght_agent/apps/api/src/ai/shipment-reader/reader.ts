@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import fs from "node:fs";
 import path from "node:path";
-import { recordUsage } from "../usage.ts";
+import { recordUsage, type UsageOrigin } from "../usage.ts";
 import {
   attachmentExtractionSchema,
   emailExtractionSchema,
@@ -34,7 +34,7 @@ export class ReaderError extends Error {}
 export class ClaudeShipmentReader implements ShipmentReader {
   private client: Anthropic;
   readonly description: string;
-  constructor(apiKey: string, private model: string, private maxAttempts = 2) {
+  constructor(apiKey: string, private model: string, private maxAttempts = 2, private origin: UsageOrigin = "pipeline") {
     this.client = new Anthropic({ apiKey, maxRetries: 2 }); // API-level retries are safe: no side effects
     this.description = `live ${model} (${EMAIL_PROMPT_VERSION}, ${ATTACHMENT_PROMPT_VERSION})`;
   }
@@ -61,7 +61,7 @@ export class ClaudeShipmentReader implements ShipmentReader {
     let lastErr: unknown;
     for (let attempt = 1; attempt <= this.maxAttempts; attempt++) {
       const t0 = Date.now();
-      const base = { ts: new Date().toISOString(), model: this.model, kind: meta.kind, emailId: meta.emailId, attempt, promptVersion: meta.promptVersion };
+      const base = { ts: new Date().toISOString(), model: this.model, kind: meta.kind, emailId: meta.emailId, attempt, promptVersion: meta.promptVersion, origin: this.origin };
       try {
         const res = await this.client.messages.create({
           model: this.model,

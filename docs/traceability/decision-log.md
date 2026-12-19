@@ -28,3 +28,7 @@
 | B-07 | 2026-12-19 | Hand-authored fixtures until a key is available, marked in `meta.mode` | No key in the session; tests must run offline | Skipping e2e tests |
 | B-08 | 2026-12-19 | Vite 8 for the web app, aligned with vitest 5's Vite | Two Vite versions broke the React plugin in dev | Pinning vitest to Vite 7 |
 | B-09 | 2026-12-19 | Phase 0 docs first merged into one roadmap, later split into `bram_frieght_agent/docs/{engineering,architecture}/`; full docs tree added under `docs/` | Time; the user later asked for the full tree | — |
+| B-10 | 2026-12-20 | Communication Centre mail is outbox-only (`MAIL_TRANSPORT=outbox`): replies are stored and audited, never delivered. **Interim default**, not a stakeholder decision | No email transport or credentials exist; SOP §3: a dispatcher sends, no auto-reply | SMTP or Microsoft Graph sending (needs Tom and Hannah) |
+| B-11 | 2026-12-20 | AI reply drafting is built but off (`AI_DRAFTING=off`); suggested replies built from the booking checks are always on. **Interim default** | It is a second LLM use that sends customer email text to Anthropic, so it needs explicit approval | On by default |
+| B-12 | 2026-12-20 | Operations Monitor computed on request from `events` and `llm_usage`; no target lines | No stored aggregates to keep in sync; targets are open (OD-19) | Pre-aggregated metrics tables |
+| B-13 | 2026-12-20 | `llm_usage.origin` tags `pipeline`, `eval`, `record` and `portal` calls | Eval and recording calls were mixed into the operational charts | Separate usage tables |

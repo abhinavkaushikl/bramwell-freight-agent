@@ -9,7 +9,7 @@ import { ATTACHMENT_PROMPT_VERSION, EMAIL_PROMPT_VERSION } from "../src/ai/shipm
 
 const config = loadConfig();
 if (!config.anthropicApiKey) { console.error("ANTHROPIC_API_KEY is not set (.env)"); process.exit(1); }
-const reader = new ClaudeShipmentReader(config.anthropicApiKey, config.model);
+const reader = new ClaudeShipmentReader(config.anthropicApiKey, config.model, 2, "record");
 fs.mkdirSync(config.fixturesDir, { recursive: true });
 for (const { record, attachmentPaths } of loadInbox(config.dataDir)) {
   const text = `From: ${record.from}\nDate: ${record.date}\nSubject: ${record.subject}\n\n${record.body}`;

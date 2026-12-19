@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
 import type { ConsolidatedField } from "@bf/shared";
 import { REVIEW_REASON_LABELS } from "@bf/shared";
-import { api, type RequestDetail as Detail } from "../api.ts";
+import { useRequestDetail } from "../hooks/useRequestDetail.ts";
 import { useSession } from "../hooks/useSession.tsx";
 import { useData } from "../hooks/useData.tsx";
 import { ActionBar } from "./ActionBar.tsx";
@@ -39,18 +38,7 @@ function FieldRow({ f }: { f: ConsolidatedField }) {
 export function RequestDetail({ id }: { id: string }) {
   const { role } = useSession();
   const { refresh } = useData();
-  const [d, setD] = useState<Detail | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  const load = useCallback(async () => {
-    try { setD(await api.detail(id)); setErr(null); } catch (e) { setErr((e as Error).message); }
-  }, [id]);
-  useEffect(() => { setD(null); void load(); }, [load]);
-  // poll while RouteGrid work is in flight
-  useEffect(() => {
-    if (!d || !["SUBMITTING", "OUTCOME_UNCERTAIN", "READY_TO_SUBMIT"].includes(d.request.state)) return;
-    const t = setInterval(load, 1500);
-    return () => clearInterval(t);
-  }, [d, load]);
+  const { detail: d, error: err, reload: load } = useRequestDetail(id);
 
   if (err && !d) return <ErrorState message={err} />;
   if (!d) return <SkeletonList rows={6} />;

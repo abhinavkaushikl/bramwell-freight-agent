@@ -7,6 +7,8 @@ import { createApp } from "../app.ts";
 import { TransitionError, allowedActions } from "../orchestrator/stateMachine.ts";
 import { createAuth, loadAuthConfig } from "../auth/auth.ts";
 import { agentMonitorRouter } from "../evals/router.ts";
+import { monitoringRouter } from "../observability/router.ts";
+import { mailRouter } from "../mail/router.ts";
 
 const config = loadConfig();
 const app = createApp(config);
@@ -20,6 +22,8 @@ const auth = createAuth(loadAuthConfig());
 server.use(auth.router);
 server.use("/api", auth.requireSession);
 server.use(agentMonitorRouter(config, store)); // Agent Monitor: evaluations + traces (behind sign-in)
+server.use(monitoringRouter(config, store)); // Operations Monitor: time series over the audit log (behind sign-in)
+server.use(mailRouter(config, store)); // Communication Centre: conversations, drafts, outbox (behind sign-in)
 
 server.get("/api/config", (_req, res) => {
   res.json({ ...publicConfig(config), reader: app.reader.description, latestBatch: store.latestBatch() });

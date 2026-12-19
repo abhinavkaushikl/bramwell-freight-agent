@@ -148,6 +148,7 @@ export interface EmailRecord {
   file: string;
   checksum: string;
   from: string;
+  to?: string; // recipient header; absent on emails stored before it was recorded
   subject: string;
   date: string;
   body: string;
@@ -179,3 +180,125 @@ export interface AppConfigView {
   snapshotNote: string;
   interimNotice: string;
 }
+
+// ---------- Operations Monitor (GET /api/monitoring) ----------
+export type MonitorComponent = "intake" | "dedupe" | "reader" | "checks" | "workflow" | "people" | "routegrid" | "batch";
+export type MonitorRange = "1h" | "6h" | "24h" | "7d" | "all";
+export type MonitorBucket = "auto" | "5m" | "15m" | "1h" | "1d";
+
+export interface MonitorKpi {
+  id: "emails" | "confirmed" | "clean" | "pipelineP95" | "failureRate" | "waiting";
+  label: string;
+  unit: "count" | "percent" | "ms";
+  value: number | null; // null = no data in the period
+  previous: number | null; // same metric over the previous period of equal length; null when not comparable
+  better: "up" | "down";
+  spark: (number | null)[]; // 12 equal slices of the current period
+  hint: string;
+}
+export interface MonitorStage { id: string; label: string; samples: number; p50: number | null; p95: number | null; max: number | null; failures: number }
+export interface MonitoringResponse {
+  generatedAt: string;
+  range: { from: string; to: string; bucketMs: number; buckets: string[]; previous: { from: string; to: string } | null };
+  kpis: MonitorKpi[];
+  throughput: { emails: number[]; requests: number[]; confirmed: number[] };
+  pipelineLatency: { p50: (number | null)[]; p95: (number | null)[]; samples: number[] };
+  readerCalls: { p50: (number | null)[]; p95: (number | null)[]; calls: number[]; failed: number[] };
+  failureRate: { rate: (number | null)[]; operations: number[]; failures: number[] };
+  queueDepth: number[];
+  decisionWait: { median: (number | null)[]; samples: number[] };
+  components: { id: MonitorComponent; label: string; counts: number[]; total: number }[];
+  stages: MonitorStage[];
+  outcomes: { state: RequestState; count: number }[];
+  failures: { category: string; component: MonitorComponent; source: "audit" | "calls"; count: number; last: string }[];
+  checksStopped: { id: string; label: string; count: number }[];
+  corrections: { field: string; count: number }[];
+  /** untaggedReaderCalls: reader calls logged before calls were tagged by origin; they may include evaluation runs. */
+  totals: { events: number; emails: number; requests: number; batches: number; readerCalls: number; routegridPosts: number; untaggedReaderCalls: number };
+}
+/** One audit event as the Operations Monitor lists it. */
+export interface MonitorEvent extends EventRecord { component: MonitorComponent | null; failure: boolean }
+export interface MonitorEventsResponse { total: number; events: MonitorEvent[] }
+
+// ---------- Communication Centre (/api/mail) ----------
+export type MailFolder = "inbox" | "unread" | "sent" | "drafts" | "starred" | "archived";
+export type MailFilter = "all" | "unread" | "booking" | "attachments";
+export type MailSort = "newest" | "oldest" | "company";
+export type ComposeMode = "reply" | "replyAll" | "forward" | "new";
+
+export interface MailBookingRef { requestId: string; state: RequestState; index: number; total: number; routegridBookingId: string | null }
+export interface MailConversationSummary {
+  id: string;
+  company: string; // matched account name, else the sender's address
+  counterparty: string; // customer address (sender of the inbound mail, or the first recipient of a new message)
+  subject: string;
+  preview: string;
+  lastAt: string | null;
+  unread: boolean;
+  starred: boolean;
+  archived: boolean;
+  hasAttachments: boolean;
+  messageCount: number;
+  bookings: MailBookingRef[];
+  status: RequestState | null; // the most urgent state among the linked requests
+  replied: boolean; // a reply is in the outbox
+  hasDraft: boolean;
+}
+export interface MailAttachment { name: string; url: string | null; mediaType: string | null; available: boolean }
+export interface MailMessage {
+  id: string;
+  direction: "in" | "out";
+  /** received: an inbound email · quoted: an earlier message reconstructed from the quoted history inside one · draft · outbox: saved for sending, not delivered */
+  kind: "received" | "quoted" | "draft" | "outbox";
+  from: string;
+  to: string[];
+  cc: string[];
+  subject: string;
+  date: string | null; // ISO when the source date could be read
+  dateText: string;
+  body: string;
+  attachments: MailAttachment[];
+  aiAssisted: boolean;
+  mode: ComposeMode | null;
+  emailId: string | null;
+  author: string | null;
+}
+export interface MailSuggestion { id: string; label: string; basis: string; body: string }
+export interface MailConversationDetail { summary: MailConversationSummary; messages: MailMessage[]; suggestions: MailSuggestion[]; deskAddress: string | null }
+export interface MailListResponse { counts: Record<MailFolder, number>; items: MailConversationSummary[] }
+export interface MailMeta {
+  transport: "outbox";
+  deliveryNote: string;
+  deskAddress: string | null;
+  aiDrafting: { mode: "off" | "live"; available: boolean; reason: string | null; promptVersion: string };
+}
+export interface MailDraftInput {
+  conversationId?: string | null;
+  mode: ComposeMode;
+  inReplyTo?: string | null; // email id being answered or forwarded
+  to: string[];
+  cc: string[];
+  subject: string;
+  body: string;
+  aiAssisted?: boolean;
+}
+export interface AiDraftResult { text: string; warnings: string[]; model: string; promptVersion: string }
+/** A message written in the portal: a draft, or a message saved to the outbox (never delivered while the transport is "outbox"). */
+export interface MailDraft {
+  id: string;
+  conversationId: string;
+  status: "draft" | "outbox";
+  mode: ComposeMode;
+  inReplyTo: string | null;
+  from: string;
+  to: string[];
+  cc: string[];
+  subject: string;
+  body: string;
+  aiAssisted: boolean;
+  author: string;
+  createdAt: string;
+  updatedAt: string;
+  sentAt: string | null;
+}
+export interface MailSendResult { message: MailDraft; delivered: false; note: string }

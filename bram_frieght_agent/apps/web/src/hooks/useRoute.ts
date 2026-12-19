@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
-export type Page = "command" | "studio" | "approvals" | "analytics" | "activity" | "monitor";
+export type Page = "command" | "mail" | "studio" | "approvals" | "analytics" | "activity" | "monitor";
 export interface Route { page: Page; id: string | null }
-const PAGES: Page[] = ["command", "studio", "approvals", "analytics", "activity", "monitor"];
+const PAGES: Page[] = ["command", "mail", "studio", "approvals", "analytics", "activity", "monitor"];
 
 function parse(): Route {
   const [, page, ...rest] = window.location.hash.split("/");

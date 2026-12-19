@@ -40,7 +40,7 @@ export function ActionBar({ request, allowed, onDone, compact }: { request: Book
       toast.push("bad", (e as Error).message);
     } finally { setBusy(null); }
   };
-  const click = (a: Action) => (a === "correct" || a === "markConfirmed" || NEEDS_REASON.includes(a) ? setDialog(a) : run(a));
+  const click = (a: Action) => (a === "approve" || a === "correct" || a === "markConfirmed" || NEEDS_REASON.includes(a) ? setDialog(a) : run(a));
 
   const submitDialog = () => {
     if (!dialog) return;
@@ -61,7 +61,22 @@ export function ActionBar({ request, allowed, onDone, compact }: { request: Book
         ))}
       </div>
       <Dialog open={dialog !== null} title={dialog ? ACTION_LABELS[dialog] : ""} onClose={() => setDialog(null)}
-        footer={<><Button variant="ghost" onClick={() => setDialog(null)}>Cancel</Button><Button variant="primary" disabled={!dialogValid} loading={busy !== null} onClick={submitDialog}>Confirm</Button></>}>
+        footer={<><Button variant="ghost" onClick={() => setDialog(null)}>Cancel</Button><Button variant="primary" disabled={!dialogValid} loading={busy !== null} onClick={submitDialog}>{dialog === "approve" ? "Send to RouteGrid" : "Confirm"}</Button></>}>
+        {dialog === "approve" && (() => {
+          const v = (n: string) => request.fields.find((f) => f.name === n)?.value ?? "—";
+          return (
+            <>
+              <p className="small muted">This sends the booking to RouteGrid now. RouteGrid has no undo, so check the summary.</p>
+              <dl className="kv" style={{ marginTop: 8 }}>
+                <dt>Customer</dt><dd>{request.account?.companyName ?? "—"}</dd>
+                <dt>Pickup</dt><dd>{v("pickup_address")} · {v("pickup_date")}</dd>
+                <dt>Delivery</dt><dd>{v("delivery_address")} · {v("delivery_date")}</dd>
+                <dt>Load</dt><dd>{v("pallets")} pallets · {v("gross_weight")} kg gross</dd>
+                {request.notesPreview && <><dt>Driver notes</dt><dd>{request.notesPreview}</dd></>}
+              </dl>
+            </>
+          );
+        })()}
         {dialog === "correct" && (
           <>
             <p className="small muted">Every check runs again after the correction. The change is recorded under your name.</p>

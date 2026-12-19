@@ -68,6 +68,7 @@ export function loadInbox(dataDir: string): LoadedEmail[] {
         file,
         checksum: crypto.createHash("sha256").update(raw).digest("hex"),
         from: parsed.from,
+        to: parsed.to,
         subject: parsed.subject,
         date: parsed.date,
         body: parsed.body,

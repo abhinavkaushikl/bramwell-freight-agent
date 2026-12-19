@@ -140,7 +140,8 @@ export function createAuth(config: AuthConfig, now: () => number = Date.now): Au
   });
 
   const requireSession = (req: Request, res: Response, next: NextFunction) => {
-    if (config.mode === "off" || current(req)) return next();
+    const s = config.mode === "off" ? { user: "local" } : current(req);
+    if (s) { res.locals.user = s.user; return next(); } // routes can attribute actions to the signed-in user
     res.status(401).json({ error: "Sign in to continue.", code: "unauthenticated" });
   };
 

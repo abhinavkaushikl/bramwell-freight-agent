@@ -7,9 +7,12 @@ const { DatabaseSync } = require("node:sqlite") as typeof import("node:sqlite");
 
 /** One Shipment Reader API call, as reported by the Anthropic API (`usage`). Never contains email content or keys. */
 export interface UsageRecord {
-  ts: string; model: string; kind: "email" | "attachment" | "judge"; emailId: string; attempt: number; ok: boolean; error: string | null;
+  ts: string; model: string; kind: "email" | "attachment" | "judge" | "draft"; emailId: string; attempt: number; ok: boolean; error: string | null;
   inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number; latencyMs: number; promptVersion: string;
+  /** Who made the call: the morning pipeline, an evaluation run or the fixture recorder. Absent on rows written before it was recorded. */
+  origin?: UsageOrigin;
 }
+export type UsageOrigin = "pipeline" | "eval" | "record" | "portal"; // portal: started by a person in the UI (AI reply drafting)
 let db: InstanceType<typeof DatabaseSync> | null = null;
 
 export function initUsage(dbPath: string) {
