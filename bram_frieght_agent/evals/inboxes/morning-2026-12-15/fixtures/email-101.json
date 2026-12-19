@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "model": "hand-authored",
+    "promptVersion": "email-v1/attachment-v1",
+    "recordedAt": "2026-12-19T18:00:00Z",
+    "mode": "hand-authored for evals/inboxes/morning-2026-12-15 (replace with a live recording to compare)"
+  },
+  "email": {
+    "is_booking_request": true,
+    "non_booking_type": null,
+    "sender_entity": "Boreal Timber Oy",
+    "thread_note": null,
+    "hazard_mentions": [],
+    "urgency_mentions": [
+      "URGENT"
+    ],
+    "requests": [
+      {
+        "label": "Turku -> Gdansk",
+        "fields": {
+          "pickup_address": {
+            "value": "Satamakatu 21, 20100 Turku, FI",
+            "raw_text": "Satamakatu 21, 20100 Turku, FI",
+            "evidence_text": "Satamakatu 21, 20100 Turku, FI",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_date": {
+            "value": "2026-12-17",
+            "raw_text": "Thursday 2026-12-17",
+            "evidence_text": "Thursday 2026-12-17",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_time_window": {
+            "value": "07:00-10:00",
+            "raw_text": "07:00-10:00",
+            "evidence_text": "07:00-10:00",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_address": {
+            "value": "ul. Przemyslowa 8, 80-542 Gdansk, PL",
+            "raw_text": "ul. Przemyslowa 8, 80-542 Gdansk, PL",
+            "evidence_text": "ul. Przemyslowa 8, 80-542 Gdansk, PL",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_date": {
+            "value": "2026-12-18",
+            "raw_text": "Friday 2026-12-18",
+            "evidence_text": "Friday 2026-12-18",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "cargo_description": {
+            "value": "kiln-dried sawn pine boards",
+            "raw_text": "kiln-dried sawn pine boards",
+            "evidence_text": "kiln-dried sawn pine boards",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pallets": {
+            "value": "20",
+            "raw_text": "20 pallets",
+            "evidence_text": "20 pallets",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "gross_weight": {
+            "value": "18,500 kg",
+            "raw_text": "18,500 kg gross",
+            "evidence_text": "18,500 kg gross",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "net_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "tare_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "po_number": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "other_reference": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "driver_notes": {
+            "value": "Report to gate 3 and call 30 minutes before arrival.",
+            "raw_text": "report to gate 3 and call 30 minutes before arrival",
+            "evidence_text": "report to gate 3 and call 30 minutes before arrival",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "handling_requirements": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          }
+        }
+      }
+    ]
+  },
+  "attachments": {}
+}

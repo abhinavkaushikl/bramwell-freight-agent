@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "model": "hand-authored",
+    "promptVersion": "email-v1/attachment-v1",
+    "recordedAt": "2026-12-19T18:00:00Z",
+    "mode": "hand-authored for evals/inboxes/morning-2026-12-15 (replace with a live recording to compare)"
+  },
+  "email": {
+    "is_booking_request": true,
+    "non_booking_type": null,
+    "sender_entity": "Kestrel Beverages France SAS",
+    "thread_note": null,
+    "hazard_mentions": [],
+    "urgency_mentions": [],
+    "requests": [
+      {
+        "label": "Lille -> Brussels",
+        "fields": {
+          "pickup_address": {
+            "value": "Rue du Molinel 45, 59000 Lille, FR",
+            "raw_text": "Rue du Molinel 45, 59000 Lille, FR",
+            "evidence_text": "Rue du Molinel 45, 59000 Lille, FR",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_date": {
+            "value": "2026-12-17",
+            "raw_text": "2026-12-17",
+            "evidence_text": "Pickup: 2026-12-17",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_time_window": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_address": {
+            "value": "Avenue Louise 250, 1050 Brussels, BE",
+            "raw_text": "Avenue Louise 250, 1050 Brussels, BE",
+            "evidence_text": "Avenue Louise 250, 1050 Brussels, BE",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_date": {
+            "value": "2026-12-18",
+            "raw_text": "2026-12-18",
+            "evidence_text": "Delivery: 2026-12-18",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "cargo_description": {
+            "value": "fruit juice cartons",
+            "raw_text": "fruit juice cartons",
+            "evidence_text": "fruit juice cartons",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pallets": {
+            "value": "10",
+            "raw_text": "10 pallets",
+            "evidence_text": "10 pallets",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "gross_weight": {
+            "value": "6,200 kg",
+            "raw_text": "6,200 kg gross",
+            "evidence_text": "6,200 kg gross",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "net_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "tare_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "po_number": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "other_reference": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "driver_notes": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "handling_requirements": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          }
+        }
+      }
+    ]
+  },
+  "attachments": {}
+}

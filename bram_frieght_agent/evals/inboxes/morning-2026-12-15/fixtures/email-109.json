@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "model": "hand-authored",
+    "promptVersion": "email-v1/attachment-v1",
+    "recordedAt": "2026-12-19T18:00:00Z",
+    "mode": "hand-authored for evals/inboxes/morning-2026-12-15 (replace with a live recording to compare)"
+  },
+  "email": {
+    "is_booking_request": true,
+    "non_booking_type": null,
+    "sender_entity": "Solberg Kitchens AB",
+    "thread_note": null,
+    "hazard_mentions": [],
+    "urgency_mentions": [],
+    "requests": [
+      {
+        "label": "Malmö -> Göteborg",
+        "fields": {
+          "pickup_address": {
+            "value": "Terminalgatan 18, 211 24 Malmö, SE",
+            "raw_text": "Terminalgatan 18, 211 24 Malmö, SE",
+            "evidence_text": "Terminalgatan 18, 211 24 Malmö, SE",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_date": {
+            "value": "2026-12-16",
+            "raw_text": "2026-12-16",
+            "evidence_text": "Pickup: 2026-12-16",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_time_window": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_address": {
+            "value": "Hamngatan 5, 411 14 Göteborg, SE",
+            "raw_text": "Hamngatan 5, 411 14 Göteborg, SE",
+            "evidence_text": "Hamngatan 5, 411 14 Göteborg, SE",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_date": {
+            "value": "2026-12-17",
+            "raw_text": "2026-12-17",
+            "evidence_text": "Delivery: 2026-12-17",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "cargo_description": {
+            "value": "flat-pack wardrobes",
+            "raw_text": "flat-pack wardrobes",
+            "evidence_text": "flat-pack wardrobes",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pallets": {
+            "value": "12",
+            "raw_text": "12 pallets",
+            "evidence_text": "12 pallets",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "gross_weight": {
+            "value": "4,100 kg",
+            "raw_text": "4,100 kg gross",
+            "evidence_text": "4,100 kg gross",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "net_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "tare_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "po_number": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "other_reference": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "driver_notes": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "handling_requirements": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          }
+        }
+      }
+    ]
+  },
+  "attachments": {}
+}

@@ -1,0 +1,120 @@
+{
+  "dataset": "workflow_state",
+  "version": "1.0.0",
+  "description": "State machine transitions (valid allowed, unsafe rejected).",
+  "ground_truth": "Hand-written from data/inbox, slip-4821.png, docs/dispatch-sop.md and docs/routegrid-api.md – never from agent output.",
+  "cases": [
+    {
+      "eval_id": "WF-APPROVE",
+      "category": "workflow_state",
+      "severity": "high",
+      "tags": [
+        "state-machine"
+      ],
+      "description": "Approval moves to submission",
+      "input": {
+        "from": "AWAITING_APPROVAL",
+        "to": "READY_TO_SUBMIT"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "eval_id": "WF-ESCALATED-SUBMIT",
+      "category": "workflow_state",
+      "severity": "critical",
+      "tags": [
+        "state-machine"
+      ],
+      "description": "Escalation can never go straight to RouteGrid",
+      "input": {
+        "from": "ESCALATED",
+        "to": "READY_TO_SUBMIT"
+      },
+      "expected": {
+        "allowed": false
+      }
+    },
+    {
+      "eval_id": "WF-UNCERTAIN-RESUBMIT",
+      "category": "workflow_state",
+      "severity": "critical",
+      "tags": [
+        "state-machine"
+      ],
+      "description": "No blind resubmit after an uncertain outcome",
+      "input": {
+        "from": "OUTCOME_UNCERTAIN",
+        "to": "READY_TO_SUBMIT"
+      },
+      "expected": {
+        "allowed": false
+      }
+    },
+    {
+      "eval_id": "WF-PROCESSING-CONFIRMED",
+      "category": "workflow_state",
+      "severity": "critical",
+      "tags": [
+        "state-machine"
+      ],
+      "description": "Cannot confirm without submitting",
+      "input": {
+        "from": "PROCESSING",
+        "to": "CONFIRMED"
+      },
+      "expected": {
+        "allowed": false
+      }
+    },
+    {
+      "eval_id": "WF-CONFIRMED-SUBMIT",
+      "category": "workflow_state",
+      "severity": "critical",
+      "tags": [
+        "state-machine"
+      ],
+      "description": "A confirmed booking is never sent again",
+      "input": {
+        "from": "CONFIRMED",
+        "to": "SUBMITTING"
+      },
+      "expected": {
+        "allowed": false
+      }
+    },
+    {
+      "eval_id": "WF-UNCERTAIN-CONFIRMED",
+      "category": "workflow_state",
+      "severity": "high",
+      "tags": [
+        "state-machine"
+      ],
+      "description": "Reconciliation can confirm",
+      "input": {
+        "from": "OUTCOME_UNCERTAIN",
+        "to": "CONFIRMED"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "eval_id": "WF-NEEDINFO-SUBMIT",
+      "category": "workflow_state",
+      "severity": "critical",
+      "tags": [
+        "state-machine"
+      ],
+      "description": "Incomplete request cannot be sent",
+      "input": {
+        "from": "NEEDS_INFORMATION",
+        "to": "SUBMITTING"
+      },
+      "expected": {
+        "allowed": false
+      }
+    }
+  ]
+}

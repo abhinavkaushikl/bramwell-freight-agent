@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "model": "hand-authored",
+    "promptVersion": "email-v1/attachment-v1",
+    "recordedAt": "2026-12-19T16:10:00Z",
+    "mode": "hand-authored (replace with npm run record)"
+  },
+  "email": {
+    "is_booking_request": true,
+    "non_booking_type": null,
+    "sender_entity": "Kestrel Beverages BV",
+    "thread_note": null,
+    "hazard_mentions": [],
+    "urgency_mentions": [],
+    "requests": [
+      {
+        "label": "Rotterdam -> Grosswallstadt",
+        "fields": {
+          "pickup_address": {
+            "value": "Waalhaven Oostzijde 88, 3087 BM Rotterdam, NL",
+            "raw_text": "Waalhaven Oostzijde 88, 3087 BM Rotterdam, NL",
+            "evidence_text": "Waalhaven Oostzijde 88, 3087 BM Rotterdam, NL",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_date": {
+            "value": "2026-12-16",
+            "raw_text": "Wednesday 2026-12-16",
+            "evidence_text": "Pickup: Wednesday 2026-12-16",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_time_window": {
+            "value": "08:00-12:00",
+            "raw_text": "08:00-12:00",
+            "evidence_text": "2026-12-16, 08:00-12:00",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_address": {
+            "value": "Industriering 14, 63868 Grosswallstadt, DE",
+            "raw_text": "Industriering 14, 63868 Grosswallstadt, DE",
+            "evidence_text": "Industriering 14, 63868 Grosswallstadt, DE",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_date": {
+            "value": "2026-12-17",
+            "raw_text": "Thursday 2026-12-17",
+            "evidence_text": "Delivery: Thursday 2026-12-17",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "cargo_description": {
+            "value": "bottled mineral water",
+            "raw_text": "bottled mineral water",
+            "evidence_text": "12 pallets of bottled mineral water",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pallets": {
+            "value": "12",
+            "raw_text": "12 pallets",
+            "evidence_text": "12 pallets of bottled mineral water",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "gross_weight": {
+            "value": "8,400 kg",
+            "raw_text": "8,400 kg gross",
+            "evidence_text": "8,400 kg gross",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "net_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "tare_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "po_number": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "other_reference": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "driver_notes": {
+            "value": "Tail lift required at delivery (no loading ramp on site).",
+            "raw_text": "tail lift required at delivery (no loading ramp on site)",
+            "evidence_text": "Note for driver: tail lift required at delivery (no loading ramp on site)",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "handling_requirements": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          }
+        }
+      }
+    ]
+  },
+  "attachments": {}
+}

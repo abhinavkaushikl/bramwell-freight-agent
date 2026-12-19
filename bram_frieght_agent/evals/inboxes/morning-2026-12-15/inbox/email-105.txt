@@ -1,0 +1,16 @@
+From: Logistics <logistics@rhenish-packaging.de>
+To: dispatch@bramwellfreight.example
+Date: Tue, 15 Dec 2026 07:31:00 +0100
+Subject: Booking Cologne -> Mannheim
+
+Hello,
+
+New order for you:
+
+Pickup: 2026-12-18 at Industriestrasse 52, 50735 Cologne, DE
+Delivery: 2026-12-16 at Hafenstrasse 1, 68159 Mannheim, DE
+Cargo: 9 pallets of printed folding boxes, 3,150 kg gross
+
+Regards,
+Martin Weber
+Rhenish Packaging GmbH

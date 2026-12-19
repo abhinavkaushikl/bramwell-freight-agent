@@ -10,3 +10,6 @@ build/
 .vite/
 .DS_Store
 *.log
+
+# Bramwell booking agent local database
+bram_frieght_agent/.data/

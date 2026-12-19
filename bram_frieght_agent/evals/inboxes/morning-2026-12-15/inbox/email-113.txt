@@ -1,0 +1,21 @@
+From: Sanne de Vries <orders@kestrel-beverages.nl>
+To: dispatch@bramwellfreight.example
+Date: Tue, 15 Dec 2026 08:20:00 +0100
+Subject: Three trucks for Thursday/Friday
+
+Hi Bramwell team,
+
+We need three trucks, all loading at Waalhaven Oostzijde 88, 3087 BM Rotterdam, NL:
+
+Truck 1 - pickup 2026-12-17, delivery 2026-12-18 to Industriering 14, 63868 Grosswallstadt, DE.
+26 pallets bottled mineral water, 17,200 kg gross.
+
+Truck 2 - pickup 2026-12-17, delivery 2026-12-18 to Avenue du Port 86, 1000 Brussels, BE.
+20 pallets iced tea cans, 13,600 kg gross.
+
+Truck 3 - pickup 2026-12-18, delivery to Gewerbestrasse 19, 40235 Düsseldorf, DE. Delivery date still to be confirmed by our customer.
+15 pallets sparkling water, 10,500 kg gross.
+
+Thanks,
+Sanne de Vries
+Kestrel Beverages BV

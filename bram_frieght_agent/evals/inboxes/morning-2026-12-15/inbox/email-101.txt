@@ -1,0 +1,20 @@
+From: Mikko Laine <export@boreal-timber.fi>
+To: dispatch@bramwellfreight.example
+Date: Tue, 15 Dec 2026 06:41:00 +0100
+Subject: URGENT - truck Turku -> Gdansk 17 Dec
+
+Hello dispatch,
+
+URGENT please - our customer is waiting. Book one truck:
+
+Pickup: Thursday 2026-12-17, 07:00-10:00
+        Satamakatu 21, 20100 Turku, FI
+Delivery: Friday 2026-12-18
+          ul. Przemyslowa 8, 80-542 Gdansk, PL
+Cargo: 20 pallets of kiln-dried sawn pine boards, 18,500 kg gross.
+
+Driver: report to gate 3 and call 30 minutes before arrival.
+
+Best regards,
+Mikko Laine
+Boreal Timber Oy

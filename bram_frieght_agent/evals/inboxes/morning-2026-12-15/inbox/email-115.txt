@@ -1,0 +1,17 @@
+From: Mikko Laine <export@boreal-timber.fi>
+To: dispatch@bramwellfreight.example
+Date: Tue, 15 Dec 2026 08:52:00 +0100
+Subject: Plywood Turku -> Tallinn
+Attachment: attachments/loading-list-BT-5521.png
+
+Hello,
+
+please book:
+
+Pickup: 2026-12-16 at Satamakatu 21, 20100 Turku, FI
+Delivery: 2026-12-18 at Sadama 25, 10111 Tallinn, EE
+Cargo: 16 pallets of birch plywood, 11,200 kg gross. Loading list attached.
+
+Best regards,
+Mikko Laine
+Boreal Timber Oy

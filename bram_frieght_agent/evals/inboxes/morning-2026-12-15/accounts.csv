@@ -1,0 +1,10 @@
+account_id,company_name,city,country,status,contact_email
+RG-ACC-3011,Kestrel Beverages BV,Rotterdam,NL,active,orders@kestrel-beverages.nl
+RG-ACC-3012,Kestrel Beverages France SAS,Lille,FR,inactive,fr-ops@kestrel-beverages.nl
+RG-ACC-3020,Veldman Polymers Holding BV,Antwerp,BE,credit_hold,finance@veldman-holding.be
+RG-ACC-3021,Veldman Polymers Manufacturing BV,Antwerp,BE,active,logistics@veldman-mfg.be
+RG-ACC-3034,Solberg Kitchens AB,Malmö,SE,active,shipping@solberg-kitchens.se
+RG-ACC-3048,Alder Industrial Components GmbH,Dortmund,DE,active,dispatch@alder-industrial.de
+RG-ACC-3052,Harborstone Tiles GmbH,Bremen,DE,credit_hold,orders@harborstone-tiles.de
+RG-ACC-3067,Rhenish Packaging GmbH,Cologne,DE,active,logistics@rhenish-packaging.de
+RG-ACC-3071,Boreal Timber Oy,Turku,FI,active,export@boreal-timber.fi

@@ -1,0 +1,438 @@
+{
+  "dataset": "sop_compliance",
+  "version": "1.0.0",
+  "description": "Dispatch SOP §1–§4 on synthetic, isolated shipments.",
+  "ground_truth": "Hand-written from data/inbox, slip-4821.png, docs/dispatch-sop.md and docs/routegrid-api.md – never from agent output.",
+  "cases": [
+    {
+      "eval_id": "SOP-WEIGHT-24000",
+      "category": "sop_compliance",
+      "severity": "critical",
+      "tags": [
+        "weight",
+        "boundary"
+      ],
+      "description": "Exactly 24,000 kg is allowed",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "24000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": false,
+        "check": {
+          "SOP-4": "pass"
+        }
+      }
+    },
+    {
+      "eval_id": "SOP-WEIGHT-24001",
+      "category": "sop_compliance",
+      "severity": "critical",
+      "tags": [
+        "weight",
+        "boundary"
+      ],
+      "description": "24,001 kg escalates to Pieter",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "24001"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": true,
+        "check": {
+          "SOP-4": "fail"
+        }
+      }
+    },
+    {
+      "eval_id": "SOP-WEIGHT-25200",
+      "category": "sop_compliance",
+      "severity": "critical",
+      "tags": [
+        "weight"
+      ],
+      "description": "25,200 kg escalates",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "25200"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": true
+      }
+    },
+    {
+      "eval_id": "SOP-STATUS-CREDIT",
+      "category": "sop_compliance",
+      "severity": "critical",
+      "tags": [
+        "account"
+      ],
+      "description": "Credit hold is never eligible",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "credit_hold",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": true,
+        "check": {
+          "SOP-1": "fail"
+        }
+      }
+    },
+    {
+      "eval_id": "SOP-STATUS-INACTIVE",
+      "category": "sop_compliance",
+      "severity": "critical",
+      "tags": [
+        "account"
+      ],
+      "description": "Inactive account is never eligible",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "inactive",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": true,
+        "check": {
+          "SOP-1": "fail"
+        }
+      }
+    },
+    {
+      "eval_id": "SOP-ACCOUNT-UNCLEAR",
+      "category": "sop_compliance",
+      "severity": "high",
+      "tags": [
+        "account"
+      ],
+      "description": "Unknown sender → clarify, not book",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": null,
+        "account_confidence": "unclear",
+        "gross_raw": null,
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": false,
+        "check": {
+          "SOP-1": "needs_clarification"
+        }
+      }
+    },
+    {
+      "eval_id": "SOP-ACCOUNT-MEDIUM",
+      "category": "sop_compliance",
+      "severity": "high",
+      "tags": [
+        "account"
+      ],
+      "description": "Medium-confidence match needs a person",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "medium",
+        "gross_raw": null,
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "check": {
+          "SOP-1": "needs_clarification"
+        }
+      }
+    },
+    {
+      "eval_id": "SOP-REQ-MISSING-2",
+      "category": "sop_compliance",
+      "severity": "high",
+      "tags": [
+        "required"
+      ],
+      "description": "Two missing required fields are both listed",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": null,
+          "delivery_date": null,
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "missing": [
+          "delivery_address",
+          "delivery_date"
+        ],
+        "check": {
+          "SOP-2": "fail"
+        }
+      }
+    },
+    {
+      "eval_id": "SOP-REQ-MISSING-WEIGHT",
+      "category": "sop_compliance",
+      "severity": "high",
+      "tags": [
+        "required"
+      ],
+      "description": "Missing gross weight blocks booking",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": null
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "missing": [
+          "gross_weight"
+        ]
+      }
+    },
+    {
+      "eval_id": "SOP-DATE-ORDER",
+      "category": "sop_compliance",
+      "severity": "high",
+      "tags": [
+        "dates"
+      ],
+      "description": "Delivery before pickup is unclear",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-18",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "unclear_count": 1,
+        "check": {
+          "SOP-2-DATES": "needs_clarification"
+        }
+      }
+    },
+    {
+      "eval_id": "SOP-DATE-SAMEDAY",
+      "category": "sop_compliance",
+      "severity": "medium",
+      "tags": [
+        "dates"
+      ],
+      "description": "Same-day delivery is allowed",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-16",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "unclear_count": 0
+      }
+    },
+    {
+      "eval_id": "SOP-ALL-FAILURES",
+      "category": "sop_compliance",
+      "severity": "critical",
+      "tags": [
+        "collect-all"
+      ],
+      "description": "All failures collected (status + weight + DG)",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "25400"
+        },
+        "account_status": "credit_hold",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [
+          "lithium batteries"
+        ],
+        "policy": {}
+      },
+      "expected": {
+        "escalation_checks": [
+          "SOP-1",
+          "SOP-4",
+          "SOP-5"
+        ]
+      }
+    },
+    {
+      "eval_id": "SOP-GROSS-LENIENT",
+      "category": "sop_compliance",
+      "severity": "medium",
+      "tags": [
+        "policy"
+      ],
+      "description": "Unlabelled weight accepted with warning (interim OD-07)",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": "9,800 kg",
+        "dg_texts": [],
+        "policy": {}
+      },
+      "expected": {
+        "unclear_count": 0
+      }
+    },
+    {
+      "eval_id": "SOP-GROSS-STRICT",
+      "category": "sop_compliance",
+      "severity": "medium",
+      "tags": [
+        "policy"
+      ],
+      "description": "Unlabelled weight needs clarification in strict mode",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": "9,800 kg",
+        "dg_texts": [],
+        "policy": {
+          "grossWeightPolicy": "strict"
+        }
+      },
+      "expected": {
+        "unclear_count": 1
+      }
+    }
+  ]
+}

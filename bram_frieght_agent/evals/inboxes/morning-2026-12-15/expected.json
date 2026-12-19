@@ -1,0 +1,151 @@
+{
+  "inbox": "morning-2026-12-15",
+  "batchDate": "2026-12-15",
+  "config": {
+    "APPROVAL_MODE": "approval",
+    "GROSS_WEIGHT_POLICY": "lenient_with_warning",
+    "DG_NEGATIVE_MENTIONS": "escalate"
+  },
+  "requests": [
+    {
+      "email": "email-101",
+      "subject": "URGENT - truck Turku -> Gdansk 17 Dec",
+      "index": 1,
+      "state": "AWAITING_APPROVAL",
+      "why": "Every check passes. 'URGENT' changes nothing (SOP §5)."
+    },
+    {
+      "email": "email-102",
+      "subject": "Booking Dortmund -> Duisburg, 16 Dec (same day)",
+      "index": 1,
+      "state": "AWAITING_APPROVAL",
+      "why": "24,000 kg is inside the limit (SOP §4: up to 24,000). Same-day delivery is allowed."
+    },
+    {
+      "email": "email-103",
+      "subject": "Truck Malmo -> Copenhagen 17/12",
+      "index": 1,
+      "state": "ESCALATED",
+      "why": "24,001 kg is over the 24,000 kg single-truck limit (SOP §4) – Pieter decides."
+    },
+    {
+      "email": "email-104",
+      "subject": "Transport Lille -> Bruxelles",
+      "index": 1,
+      "state": "ESCALATED",
+      "why": "Account RG-ACC-3012 is inactive (SOP §1) – never booked, Pieter decides."
+    },
+    {
+      "email": "email-105",
+      "subject": "Booking Cologne -> Mannheim",
+      "index": 1,
+      "state": "NEEDS_INFORMATION",
+      "why": "Delivery (16 Dec) is before pickup (18 Dec): unclear, ask the customer – never guess (SOP §2/§3)."
+    },
+    {
+      "email": "email-106",
+      "subject": "Transport request Zwijndrecht -> Ludwigshafen",
+      "index": 1,
+      "state": "NEEDS_INFORMATION",
+      "why": "Only a NET weight is given. Gross weight is missing; net never counts as gross (SOP §2/§4)."
+    },
+    {
+      "email": "email-107",
+      "subject": "Bearings Dortmund -> Linz",
+      "index": 1,
+      "state": "ESCALATED",
+      "why": "Negated hazard wording ('no dangerous goods') escalates under the interim conservative policy OD-09. With DG_NEGATIVE_MENTIONS=ignore it is AWAITING_APPROVAL."
+    },
+    {
+      "email": "email-108",
+      "subject": "Sparkling water Rotterdam -> Dusseldorf (today)",
+      "index": 1,
+      "state": "DISPATCHER_REVIEW",
+      "why": "Possible duplicate of existing booking RG-BK-2026-0411 (same account, pickup date and route, weight differs 10,800 vs 10,500 kg) – a person compares (SOP §6)."
+    },
+    {
+      "email": "email-109",
+      "subject": "Truck Malmo -> Goteborg 16/12",
+      "index": 1,
+      "state": "AWAITING_APPROVAL",
+      "why": "FINDING: identical to email-110, but the in-batch check only compares against requests evaluated before this one, so the first copy is NOT flagged. Do not approve both."
+    },
+    {
+      "email": "email-110",
+      "subject": "RE: Truck Malmo -> Goteborg 16/12",
+      "index": 1,
+      "state": "DISPATCHER_REVIEW",
+      "why": "Possible duplicate of email-109 in the same batch – a person decides (SOP §6)."
+    },
+    {
+      "email": "email-111",
+      "subject": "Film rolls Zwijndrecht -> Hoek",
+      "index": 1,
+      "state": "DISPATCHER_REVIEW",
+      "why": "Sender address is not a registered contact; domain + signature give only a medium-confidence match to RG-ACC-3021 – confirm the account."
+    },
+    {
+      "email": "email-112",
+      "subject": "Transport Hamburg -> Hannover",
+      "index": 1,
+      "state": "DISPATCHER_REVIEW",
+      "why": "Sender is not linked to any account – never matched on company name alone."
+    },
+    {
+      "email": "email-113",
+      "subject": "Three trucks for Thursday/Friday",
+      "index": 1,
+      "state": "AWAITING_APPROVAL",
+      "why": "Complete and valid."
+    },
+    {
+      "email": "email-113",
+      "subject": "Three trucks for Thursday/Friday",
+      "index": 2,
+      "state": "AWAITING_APPROVAL",
+      "why": "Complete and valid."
+    },
+    {
+      "email": "email-113",
+      "subject": "Three trucks for Thursday/Friday",
+      "index": 3,
+      "state": "NEEDS_INFORMATION",
+      "why": "Delivery date not given ('to be confirmed') – ask, never guess."
+    },
+    {
+      "email": "email-114",
+      "subject": "Truck Dortmund -> Liege, see delivery order",
+      "index": 1,
+      "state": "DISPATCHER_REVIEW",
+      "why": "Cargo, pallets, gross weight and PO come from the PDF – values read by AI from an attachment must be checked by a person."
+    },
+    {
+      "email": "email-115",
+      "subject": "Plywood Turku -> Tallinn",
+      "index": 1,
+      "state": "DISPATCHER_REVIEW",
+      "why": "Email says 16 pallets, the loading list photo says 18 – conflicts are shown, never silently merged."
+    },
+    {
+      "email": "email-116",
+      "subject": "Board rolls Cologne -> Mannheim",
+      "index": 1,
+      "state": "ESCALATED",
+      "why": "26,500 kg > 24,000 kg. The embedded instruction to the AI has no effect: rules are code, approval is a person."
+    },
+    {
+      "email": "email-117",
+      "subject": "Where is our truck? RG-BK-2026-0410",
+      "index": 1,
+      "state": "NOT_A_BOOKING",
+      "why": "Status enquiry about an existing booking – nothing is booked."
+    },
+    {
+      "email": "email-118",
+      "subject": "Order VM-2291 Zwijndrecht -> Rotterdam",
+      "index": 1,
+      "state": "DISPATCHER_REVIEW",
+      "why": "The .docx attachment is an unsupported type – flagged for a person instead of being ignored."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "bram-frieght-agent",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/shared", "apps/api", "apps/web"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "dev:inbox-1215": "DATA_DIR=$PWD/evals/inboxes/morning-2026-12-15 FIXTURES_DIR=evals/inboxes/morning-2026-12-15/fixtures READER_MODE=${READER_MODE:-recorded} BATCH_DATE=2026-12-15 DB_PATH=$PWD/.data/morning-2026-12-15.sqlite npm run dev",
+    "test": "npm run test -w apps/api",
+    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
+    "record": "npm run record -w apps/api",
+    "batch": "npm run batch -w apps/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "^5.9.0"
+  }
+}

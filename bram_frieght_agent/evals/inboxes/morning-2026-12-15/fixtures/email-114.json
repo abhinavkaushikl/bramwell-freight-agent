@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "model": "hand-authored",
+    "promptVersion": "email-v1/attachment-v1",
+    "recordedAt": "2026-12-19T18:00:00Z",
+    "mode": "hand-authored for evals/inboxes/morning-2026-12-15 (replace with a live recording to compare)"
+  },
+  "email": {
+    "is_booking_request": true,
+    "non_booking_type": null,
+    "sender_entity": "Alder Industrial Components GmbH",
+    "thread_note": null,
+    "hazard_mentions": [],
+    "urgency_mentions": [],
+    "requests": [
+      {
+        "label": "Dortmund -> Liège",
+        "fields": {
+          "pickup_address": {
+            "value": "Hafenstrasse 40, 44147 Dortmund, DE",
+            "raw_text": "Hafenstrasse 40, 44147 Dortmund, DE",
+            "evidence_text": "Hafenstrasse 40, 44147 Dortmund, DE",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_date": {
+            "value": "2026-12-17",
+            "raw_text": "2026-12-17",
+            "evidence_text": "Pickup: 2026-12-17",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_time_window": {
+            "value": "07:00-09:00",
+            "raw_text": "07:00-09:00",
+            "evidence_text": "07:00-09:00",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_address": {
+            "value": "Rue de l'Industrie 22, 4020 Liège, BE",
+            "raw_text": "Rue de l'Industrie 22, 4020 Liège, BE",
+            "evidence_text": "Rue de l'Industrie 22, 4020 Liège, BE",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_date": {
+            "value": "2026-12-18",
+            "raw_text": "2026-12-18",
+            "evidence_text": "Delivery: 2026-12-18",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "cargo_description": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": true,
+            "page": null
+          },
+          "pallets": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": true,
+            "page": null
+          },
+          "gross_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": true,
+            "page": null
+          },
+          "net_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "tare_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "po_number": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": true,
+            "page": null
+          },
+          "other_reference": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "driver_notes": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "handling_requirements": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          }
+        }
+      }
+    ]
+  },
+  "attachments": {
+    "DO-77310.pdf": {
+      "document_type": "delivery order (PDF)",
+      "transcript": "Alder Industrial Components GmbH\nHafenstrasse 40, 44147 Dortmund, DE\nDELIVERY ORDER DO-77310\nCustomer PO: 4500-77310\nShip to: Rue de l'Industrie 22, 4020 Liege, BE\nItem Description Pallets Gross weight\n1 Hydraulic valve blocks 8 5,960 kg\nTotal: 8 pallets, gross weight 5,960 kg (net 5,520 kg)\nHandling: keep upright, do not double-stack\nIssued 2026-12-15 by Alder dispatch office",
+      "hazard_mentions": [],
+      "unreadable_regions": [],
+      "fields": {
+        "pickup_address": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "pickup_date": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "pickup_time_window": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "delivery_address": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "delivery_date": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "cargo_description": {
+          "value": "Hydraulic valve blocks",
+          "raw_text": "Hydraulic valve blocks",
+          "evidence_text": "Hydraulic valve blocks",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "pallets": {
+          "value": "8",
+          "raw_text": "8 pallets",
+          "evidence_text": "Total: 8 pallets",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "gross_weight": {
+          "value": "5,960 kg",
+          "raw_text": "gross weight 5,960 kg",
+          "evidence_text": "gross weight 5,960 kg",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "net_weight": {
+          "value": "5,520 kg",
+          "raw_text": "net 5,520 kg",
+          "evidence_text": "net 5,520 kg",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "tare_weight": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "po_number": {
+          "value": "4500-77310",
+          "raw_text": "Customer PO: 4500-77310",
+          "evidence_text": "Customer PO: 4500-77310",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "other_reference": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "driver_notes": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "handling_requirements": {
+          "value": "Keep upright, do not double-stack",
+          "raw_text": "keep upright, do not double-stack",
+          "evidence_text": "keep upright, do not double-stack",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        }
+      }
+    }
+  }
+}

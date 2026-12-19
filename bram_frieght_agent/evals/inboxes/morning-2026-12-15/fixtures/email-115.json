@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "model": "hand-authored",
+    "promptVersion": "email-v1/attachment-v1",
+    "recordedAt": "2026-12-19T18:00:00Z",
+    "mode": "hand-authored for evals/inboxes/morning-2026-12-15 (replace with a live recording to compare)"
+  },
+  "email": {
+    "is_booking_request": true,
+    "non_booking_type": null,
+    "sender_entity": "Boreal Timber Oy",
+    "thread_note": null,
+    "hazard_mentions": [],
+    "urgency_mentions": [],
+    "requests": [
+      {
+        "label": "Turku -> Tallinn",
+        "fields": {
+          "pickup_address": {
+            "value": "Satamakatu 21, 20100 Turku, FI",
+            "raw_text": "Satamakatu 21, 20100 Turku, FI",
+            "evidence_text": "Satamakatu 21, 20100 Turku, FI",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_date": {
+            "value": "2026-12-16",
+            "raw_text": "2026-12-16",
+            "evidence_text": "Pickup: 2026-12-16",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_time_window": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_address": {
+            "value": "Sadama 25, 10111 Tallinn, EE",
+            "raw_text": "Sadama 25, 10111 Tallinn, EE",
+            "evidence_text": "Sadama 25, 10111 Tallinn, EE",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_date": {
+            "value": "2026-12-18",
+            "raw_text": "2026-12-18",
+            "evidence_text": "Delivery: 2026-12-18",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "cargo_description": {
+            "value": "birch plywood",
+            "raw_text": "birch plywood",
+            "evidence_text": "birch plywood",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pallets": {
+            "value": "16",
+            "raw_text": "16 pallets",
+            "evidence_text": "16 pallets",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "gross_weight": {
+            "value": "11,200 kg",
+            "raw_text": "11,200 kg gross",
+            "evidence_text": "11,200 kg gross",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "net_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "tare_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "po_number": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "other_reference": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "driver_notes": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "handling_requirements": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          }
+        }
+      }
+    ]
+  },
+  "attachments": {
+    "loading-list-BT-5521.png": {
+      "document_type": "loading list (photo)",
+      "transcript": "BOREAL TIMBER OY - LOADING LIST\nTurku mill · Satamakatu 21, 20100 Turku, FI\nList no: BT-5521 Date: 2026-12-15\nDestination: Sadama 25, 10111 Tallinn, EE\nLoading date: 2026-12-16\nGOODS UNITS GROSS\nBirch plywood 18 mm 18 pallets 11,200 kg\nTotal pallets: 18 Total gross weight: 11,200 kg\nHandling: keep dry, tarpaulin trailer\nLoaded by: Dock B / signature on file",
+      "hazard_mentions": [],
+      "unreadable_regions": [],
+      "fields": {
+        "pickup_address": {
+          "value": "Satamakatu 21, 20100 Turku, FI",
+          "raw_text": "Satamakatu 21, 20100 Turku, FI",
+          "evidence_text": "Satamakatu 21, 20100 Turku, FI",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "pickup_date": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "pickup_time_window": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "delivery_address": {
+          "value": "Sadama 25, 10111 Tallinn, EE",
+          "raw_text": "Sadama 25, 10111 Tallinn, EE",
+          "evidence_text": "Sadama 25, 10111 Tallinn, EE",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "delivery_date": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "cargo_description": {
+          "value": "Birch plywood 18 mm",
+          "raw_text": "Birch plywood 18 mm",
+          "evidence_text": "Birch plywood 18 mm",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "pallets": {
+          "value": "18",
+          "raw_text": "Total pallets: 18",
+          "evidence_text": "Total pallets: 18",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "gross_weight": {
+          "value": "11,200 kg",
+          "raw_text": "Total gross weight: 11,200 kg",
+          "evidence_text": "Total gross weight: 11,200 kg",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "net_weight": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "tare_weight": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "po_number": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "other_reference": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "driver_notes": {
+          "value": null,
+          "raw_text": null,
+          "evidence_text": null,
+          "read_status": "not_found",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        },
+        "handling_requirements": {
+          "value": "Keep dry, tarpaulin trailer",
+          "raw_text": "keep dry, tarpaulin trailer",
+          "evidence_text": "keep dry, tarpaulin trailer",
+          "read_status": "clear",
+          "from_earlier_message": false,
+          "deferred_to_attachment": false,
+          "page": 1
+        }
+      }
+    }
+  }
+}

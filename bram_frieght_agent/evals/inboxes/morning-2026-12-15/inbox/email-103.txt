@@ -1,0 +1,16 @@
+From: Shipping <shipping@solberg-kitchens.se>
+To: dispatch@bramwellfreight.example
+Date: Tue, 15 Dec 2026 07:15:00 +0100
+Subject: Truck Malmo -> Copenhagen 17/12
+
+Hi,
+
+Please arrange transport:
+
+Pickup 2026-12-17 at Terminalgatan 18, 211 24 Malmö, SE
+Delivery 2026-12-18 at Vesterbrogade 120, 1620 København V, DK
+Goods: 18 pallets of granite worktop slabs, gross weight 24,001 kg
+
+Thanks
+Elin Sandberg
+Solberg Kitchens AB

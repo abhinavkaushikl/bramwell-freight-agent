@@ -1,0 +1,17 @@
+From: Dispatch Office <dispatch@alder-industrial.de>
+To: dispatch@bramwellfreight.example
+Date: Tue, 15 Dec 2026 07:44:00 +0100
+Subject: Bearings Dortmund -> Linz
+
+Hello,
+
+one more truck please:
+
+Pickup: 2026-12-18, 08:00-11:00, Hafenstrasse 40, 44147 Dortmund, DE
+Delivery: 2026-12-21, Industriezeile 47, 4020 Linz, AT
+Cargo: 12 pallets of greased industrial bearings, 7,400 kg gross.
+The goods are non-hazardous, no dangerous goods.
+
+Kind regards
+Jonas Brandt
+Alder Industrial Components GmbH

@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "model": "hand-authored",
+    "promptVersion": "email-v1/attachment-v1",
+    "recordedAt": "2026-12-19T16:10:00Z",
+    "mode": "hand-authored (replace with npm run record)"
+  },
+  "email": {
+    "is_booking_request": true,
+    "non_booking_type": null,
+    "sender_entity": "Veldman Polymers Manufacturing BV",
+    "thread_note": "Used the latest message (Mon 14 Dec, 'final schedule'): pickup 2026-12-18, delivery Lille 2026-12-19. Earlier versions (Lyon, 16/17 Dec) ignored. PO only appears in the original 10 Dec message.",
+    "hazard_mentions": [],
+    "urgency_mentions": [],
+    "requests": [
+      {
+        "label": "Final schedule (Mon 14 Dec)",
+        "fields": {
+          "pickup_address": {
+            "value": "Scheldelaan 410, 2040 Antwerp, BE",
+            "raw_text": "Scheldelaan 410, 2040 Antwerp, BE",
+            "evidence_text": "Scheldelaan 410, 2040 Antwerp, BE",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_date": {
+            "value": "2026-12-18",
+            "raw_text": "2026-12-18 (07:00-11:00)",
+            "evidence_text": "Pickup: 2026-12-18 (07:00-11:00)",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pickup_time_window": {
+            "value": "07:00-11:00",
+            "raw_text": "07:00-11:00",
+            "evidence_text": "2026-12-18 (07:00-11:00)",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_address": {
+            "value": "Rue de l'Industrie 44, 59000 Lille, FR",
+            "raw_text": "Rue de l'Industrie 44, 59000 Lille, FR",
+            "evidence_text": "Rue de l'Industrie 44, 59000 Lille, FR",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "delivery_date": {
+            "value": "2026-12-19",
+            "raw_text": "2026-12-19",
+            "evidence_text": "Delivery: 2026-12-19 at Rue de l'Industrie 44",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "cargo_description": {
+            "value": "polymer resin pellets",
+            "raw_text": "polymer resin pellets",
+            "evidence_text": "16 pallets of polymer resin pellets, 12,400 kg",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "pallets": {
+            "value": "16",
+            "raw_text": "16 pallets",
+            "evidence_text": "Cargo unchanged: 16 pallets",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "gross_weight": {
+            "value": "12,400 kg",
+            "raw_text": "12,400 kg",
+            "evidence_text": "16 pallets of polymer resin pellets, 12,400 kg.",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "net_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "tare_weight": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "po_number": {
+            "value": "PO-88412",
+            "raw_text": "purchase order PO-88412",
+            "evidence_text": "Please put our purchase order PO-88412 on the booking paperwork",
+            "read_status": "clear",
+            "from_earlier_message": true,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "other_reference": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "driver_notes": {
+            "value": "Security desk will text the gate PIN to the driver before arrival.",
+            "raw_text": "Security desk will text the gate PIN to the driver before arrival.",
+            "evidence_text": "Our security desk will text the gate PIN to the driver before arrival",
+            "read_status": "clear",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          },
+          "handling_requirements": {
+            "value": null,
+            "raw_text": null,
+            "evidence_text": null,
+            "read_status": "not_found",
+            "from_earlier_message": false,
+            "deferred_to_attachment": false,
+            "page": null
+          }
+        }
+      }
+    ]
+  },
+  "attachments": {}
+}

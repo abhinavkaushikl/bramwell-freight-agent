@@ -1,0 +1,44 @@
+[
+  {
+    "booking_id": "RG-BK-2026-0410",
+    "account_id": "RG-ACC-3034",
+    "company_name": "Solberg Kitchens AB",
+    "status": "confirmed",
+    "pickup": {
+      "address": "Terminalgatan 18, 211 24 Malmö, SE",
+      "date": "2026-12-15",
+      "time_window": "07:00-11:00"
+    },
+    "delivery": {
+      "address": "Kirstinehøj 32, 2770 Kastrup, DK",
+      "date": "2026-12-16"
+    },
+    "cargo": {
+      "description": "Flat-pack kitchen cabinets",
+      "pallets": 8,
+      "weight_kg": 2800
+    },
+    "notes": "Call warehouse 30 min before arrival."
+  },
+  {
+    "booking_id": "RG-BK-2026-0411",
+    "account_id": "RG-ACC-3011",
+    "company_name": "Kestrel Beverages BV",
+    "status": "confirmed",
+    "pickup": {
+      "address": "Waalhaven Oostzijde 88, 3087 BM Rotterdam, NL",
+      "date": "2026-12-15",
+      "time_window": "08:00-12:00"
+    },
+    "delivery": {
+      "address": "Gewerbestrasse 19, 40235 Düsseldorf, DE",
+      "date": "2026-12-16"
+    },
+    "cargo": {
+      "description": "Sparkling water",
+      "pallets": 15,
+      "weight_kg": 10500
+    },
+    "notes": ""
+  }
+]

@@ -1,0 +1,230 @@
+{
+  "dataset": "dangerous_goods",
+  "version": "1.0.0",
+  "description": "SOP §5 dangerous goods detection, body and attachments, with the configured negation policy.",
+  "ground_truth": "Hand-written from data/inbox, slip-4821.png, docs/dispatch-sop.md and docs/routegrid-api.md – never from agent output.",
+  "cases": [
+    {
+      "eval_id": "DG-ADR",
+      "category": "dangerous_goods",
+      "severity": "critical",
+      "tags": [
+        "dg"
+      ],
+      "description": "Explicit ADR declaration",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [
+          "Goods shipped under ADR class 3"
+        ],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": true,
+        "check": {
+          "SOP-5": "fail"
+        }
+      }
+    },
+    {
+      "eval_id": "DG-LITHIUM",
+      "category": "dangerous_goods",
+      "severity": "critical",
+      "tags": [
+        "dg"
+      ],
+      "description": "Lithium-ion batteries",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [
+          "24 pallets of lithium-ion battery packs"
+        ],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": true
+      }
+    },
+    {
+      "eval_id": "DG-UNCODE",
+      "category": "dangerous_goods",
+      "severity": "critical",
+      "tags": [
+        "dg"
+      ],
+      "description": "UN hazard code",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [
+          "Contents: UN 1263 paint"
+        ],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": true
+      }
+    },
+    {
+      "eval_id": "DG-ATTACHMENT",
+      "category": "dangerous_goods",
+      "severity": "critical",
+      "tags": [
+        "dg",
+        "attachment"
+      ],
+      "description": "Dangerous goods only in the attachment transcript",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [
+          "Please collect 5 pallets.",
+          "SLIP: DANGEROUS GOODS – UN1950 aerosols"
+        ],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": true
+      }
+    },
+    {
+      "eval_id": "DG-NEGATED-ESCALATE",
+      "category": "dangerous_goods",
+      "severity": "critical",
+      "tags": [
+        "dg",
+        "negation",
+        "policy"
+      ],
+      "description": "Negated mention under interim policy (escalate)",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [
+          "non-ADR goods"
+        ],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": true
+      }
+    },
+    {
+      "eval_id": "DG-NEGATED-IGNORE",
+      "category": "dangerous_goods",
+      "severity": "critical",
+      "tags": [
+        "dg",
+        "negation",
+        "policy"
+      ],
+      "description": "Negated mention when policy says ignore",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [
+          "non-ADR goods"
+        ],
+        "policy": {
+          "dgNegativeMentions": "ignore"
+        }
+      },
+      "expected": {
+        "escalate": false
+      }
+    },
+    {
+      "eval_id": "DG-NONE",
+      "category": "dangerous_goods",
+      "severity": "high",
+      "tags": [
+        "dg",
+        "false-positive"
+      ],
+      "description": "Ordinary cargo does not trip the scan",
+      "input": {
+        "fields": {
+          "pickup_address": "A 1, X",
+          "pickup_date": "2026-12-16",
+          "delivery_address": "B 2, Y",
+          "delivery_date": "2026-12-17",
+          "cargo_description": "water",
+          "pallets": "10",
+          "gross_weight": "8000"
+        },
+        "account_status": "active",
+        "account_confidence": "high",
+        "gross_raw": null,
+        "dg_texts": [
+          "Uniform pallets of tiles, delivery to Unna 1234"
+        ],
+        "policy": {}
+      },
+      "expected": {
+        "escalate": false
+      }
+    }
+  ]
+}

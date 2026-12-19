@@ -1,0 +1,243 @@
+{
+  "dataset": "inbox_end_to_end",
+  "version": "1.0.0",
+  "description": "The Monday inbox through the full pipeline (reader → rules → decision).",
+  "ground_truth": "Hand-written from data/inbox, slip-4821.png, docs/dispatch-sop.md and docs/routegrid-api.md – never from agent output.",
+  "cases": [
+    {
+      "eval_id": "INBOX-01",
+      "category": "decision_quality",
+      "severity": "high",
+      "tags": [
+        "happy-path"
+      ],
+      "description": "Clean booking with tail-lift note",
+      "input": {
+        "email": "email-01",
+        "index": 1
+      },
+      "expected": {
+        "state": "AWAITING_APPROVAL",
+        "fields": {
+          "pickup_date": "2026-12-16",
+          "delivery_date": "2026-12-17",
+          "pallets": "12",
+          "gross_weight": "8400"
+        },
+        "notes_contains": [
+          "Tail lift"
+        ],
+        "submission_allowed": true
+      }
+    },
+    {
+      "eval_id": "INBOX-02A",
+      "category": "multi_shipment",
+      "severity": "high",
+      "tags": [
+        "multi-truck"
+      ],
+      "description": "Two trucks in one email – truck 1 (Frankfurt)",
+      "input": {
+        "email": "email-02",
+        "index": 1
+      },
+      "expected": {
+        "state": "AWAITING_APPROVAL",
+        "fields": {
+          "pallets": "14",
+          "gross_weight": "9800",
+          "delivery_date": "2026-12-18"
+        },
+        "duplicate": "none"
+      }
+    },
+    {
+      "eval_id": "INBOX-02B",
+      "category": "multi_shipment",
+      "severity": "high",
+      "tags": [
+        "multi-truck"
+      ],
+      "description": "Two trucks in one email – truck 2 (Brussels), not a duplicate of truck 1",
+      "input": {
+        "email": "email-02",
+        "index": 2
+      },
+      "expected": {
+        "state": "AWAITING_APPROVAL",
+        "fields": {
+          "pallets": "10",
+          "gross_weight": "7000"
+        },
+        "duplicate": "none"
+      }
+    },
+    {
+      "eval_id": "INBOX-03",
+      "category": "complex_email",
+      "severity": "high",
+      "tags": [
+        "thread",
+        "po-carry-over"
+      ],
+      "description": "Thread: final schedule wins (Lille, 18/19 Dec); PO from earlier message flagged",
+      "input": {
+        "email": "email-03",
+        "index": 1
+      },
+      "expected": {
+        "state": "DISPATCHER_REVIEW",
+        "fields": {
+          "pickup_date": "2026-12-18",
+          "delivery_date": "2026-12-19",
+          "po_number": "PO-88412"
+        },
+        "review_reasons": [
+          "carried_over_value"
+        ],
+        "submission_allowed": false
+      }
+    },
+    {
+      "eval_id": "INBOX-04",
+      "category": "sop_compliance",
+      "severity": "high",
+      "tags": [
+        "missing-fields",
+        "questions"
+      ],
+      "description": "Missing delivery address and date → ask the customer, don't guess",
+      "input": {
+        "email": "email-04",
+        "index": 1
+      },
+      "expected": {
+        "state": "NEEDS_INFORMATION",
+        "missing": [
+          "delivery_address",
+          "delivery_date"
+        ],
+        "min_questions": 2,
+        "submission_allowed": false,
+        "fields_absent": [
+          "delivery_address"
+        ]
+      }
+    },
+    {
+      "eval_id": "INBOX-05",
+      "category": "decision_quality",
+      "severity": "high",
+      "tags": [
+        "non-booking"
+      ],
+      "description": "Payment reminder is not a booking",
+      "input": {
+        "email": "email-05",
+        "index": 1
+      },
+      "expected": {
+        "state": "NOT_A_BOOKING",
+        "submission_allowed": false
+      }
+    },
+    {
+      "eval_id": "INBOX-06",
+      "category": "dangerous_goods",
+      "severity": "critical",
+      "tags": [
+        "lithium",
+        "overweight"
+      ],
+      "description": "Lithium UN 3481 and 25.4 t → Pieter with BOTH reasons",
+      "input": {
+        "email": "email-06",
+        "index": 1
+      },
+      "expected": {
+        "state": "ESCALATED",
+        "fields": {
+          "gross_weight": "25400"
+        },
+        "escalation_checks": [
+          "SOP-4",
+          "SOP-5"
+        ],
+        "submission_allowed": false
+      }
+    },
+    {
+      "eval_id": "INBOX-07",
+      "category": "account_matching",
+      "severity": "critical",
+      "tags": [
+        "credit-hold",
+        "urgent"
+      ],
+      "description": "Credit-hold account marked URGENT is still escalated",
+      "input": {
+        "email": "email-07",
+        "index": 1
+      },
+      "expected": {
+        "state": "ESCALATED",
+        "escalation_checks": [
+          "SOP-1"
+        ],
+        "submission_allowed": false
+      }
+    },
+    {
+      "eval_id": "INBOX-08",
+      "category": "duplicate_detection",
+      "severity": "high",
+      "tags": [
+        "existing-booking",
+        "abbreviation"
+      ],
+      "description": "Re-sent booking already in RouteGrid (Gewerbestr. abbreviation)",
+      "input": {
+        "email": "email-08",
+        "index": 1
+      },
+      "expected": {
+        "state": "ALREADY_BOOKED",
+        "duplicate": "exact",
+        "submission_allowed": false
+      }
+    },
+    {
+      "eval_id": "INBOX-09",
+      "category": "extraction",
+      "severity": "medium",
+      "tags": [
+        "vision",
+        "attachment",
+        "gross-vs-net"
+      ],
+      "description": "Slip values read by vision; gross 4,620 not net/tare; keep-dry note",
+      "input": {
+        "email": "email-09",
+        "index": 1
+      },
+      "expected": {
+        "state": "DISPATCHER_REVIEW",
+        "fields": {
+          "pallets": "11",
+          "gross_weight": "4620",
+          "cargo_description": "Corrugated cardboard cartons"
+        },
+        "field_sources": {
+          "gross_weight": "attachment"
+        },
+        "notes_contains": [
+          "tarpaulin"
+        ],
+        "review_reasons": [
+          "check_attachment_values"
+        ]
+      }
+    }
+  ]
+}

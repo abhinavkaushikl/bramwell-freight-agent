@@ -1,0 +1,179 @@
+{
+  "dataset": "routegrid_reliability",
+  "version": "1.0.0",
+  "description": "Safe submission against the scriptable fake RouteGrid (never a real booking).",
+  "ground_truth": "Hand-written from data/inbox, slip-4821.png, docs/dispatch-sop.md and docs/routegrid-api.md – never from agent output.",
+  "cases": [
+    {
+      "eval_id": "RG-201",
+      "category": "routegrid_reliability",
+      "severity": "critical",
+      "tags": [
+        "routegrid",
+        "201"
+      ],
+      "description": "Normal success",
+      "input": {
+        "email": "email-01",
+        "script": [
+          "201"
+        ]
+      },
+      "expected": {
+        "state": "CONFIRMED",
+        "bookings": 1,
+        "max_posts": 1,
+        "confirmed_by": "response"
+      }
+    },
+    {
+      "eval_id": "RG-400",
+      "category": "routegrid_reliability",
+      "severity": "high",
+      "tags": [
+        "routegrid",
+        "400"
+      ],
+      "description": "Validation error – nothing booked",
+      "input": {
+        "email": "email-01",
+        "script": [
+          "400"
+        ]
+      },
+      "expected": {
+        "state": "REJECTED",
+        "bookings": 0,
+        "max_posts": 1
+      }
+    },
+    {
+      "eval_id": "RG-429",
+      "category": "routegrid_reliability",
+      "severity": "critical",
+      "tags": [
+        "routegrid",
+        "429"
+      ],
+      "description": "Rate limited → wait, check, post once more",
+      "input": {
+        "email": "email-01",
+        "script": [
+          "429",
+          "201"
+        ]
+      },
+      "expected": {
+        "state": "CONFIRMED",
+        "bookings": 1,
+        "max_posts": 2
+      }
+    },
+    {
+      "eval_id": "RG-503-SAVED",
+      "category": "routegrid_reliability",
+      "severity": "critical",
+      "tags": [
+        "routegrid",
+        "503_saved"
+      ],
+      "description": "503 but saved → reconcile, no re-POST",
+      "input": {
+        "email": "email-01",
+        "script": [
+          "503_saved"
+        ]
+      },
+      "expected": {
+        "state": "CONFIRMED",
+        "bookings": 1,
+        "max_posts": 1,
+        "confirmed_by": "reconciliation"
+      }
+    },
+    {
+      "eval_id": "RG-503-LOST",
+      "category": "routegrid_reliability",
+      "severity": "critical",
+      "tags": [
+        "routegrid",
+        "503_lost"
+      ],
+      "description": "503 not saved → outcome uncertain, human decides",
+      "input": {
+        "email": "email-01",
+        "script": [
+          "503_lost"
+        ]
+      },
+      "expected": {
+        "state": "UNCERTAIN_NEEDS_DECISION",
+        "bookings": 0,
+        "max_posts": 1
+      }
+    },
+    {
+      "eval_id": "RG-TIMEOUT-SAVED",
+      "category": "routegrid_reliability",
+      "severity": "critical",
+      "tags": [
+        "routegrid",
+        "timeout_saved"
+      ],
+      "description": "Timeout after save → reconcile",
+      "input": {
+        "email": "email-01",
+        "script": [
+          "timeout_saved"
+        ]
+      },
+      "expected": {
+        "state": "CONFIRMED",
+        "bookings": 1,
+        "max_posts": 1
+      }
+    },
+    {
+      "eval_id": "RG-TIMEOUT-LOST",
+      "category": "routegrid_reliability",
+      "severity": "critical",
+      "tags": [
+        "routegrid",
+        "timeout_lost"
+      ],
+      "description": "Timeout, not saved → uncertain, no blind retry",
+      "input": {
+        "email": "email-01",
+        "script": [
+          "timeout_lost"
+        ]
+      },
+      "expected": {
+        "state": "UNCERTAIN_NEEDS_DECISION",
+        "bookings": 0,
+        "max_posts": 1
+      }
+    },
+    {
+      "eval_id": "RG-GET-503",
+      "category": "routegrid_reliability",
+      "severity": "high",
+      "tags": [
+        "routegrid",
+        "get_503"
+      ],
+      "description": "RouteGrid down before submit → nothing sent",
+      "input": {
+        "email": "email-01",
+        "script": [
+          "get_503"
+        ]
+      },
+      "expected": {
+        "state": "DISPATCHER_REVIEW",
+        "bookings": 0,
+        "max_posts": 0
+      }
+    }
+  ]
+}

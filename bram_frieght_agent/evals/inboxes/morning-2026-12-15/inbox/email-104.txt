@@ -1,0 +1,16 @@
+From: Claire Dubois <fr-ops@kestrel-beverages.nl>
+To: dispatch@bramwellfreight.example
+Date: Tue, 15 Dec 2026 07:20:00 +0100
+Subject: Transport Lille -> Bruxelles
+
+Bonjour,
+
+Could you book the following:
+
+Pickup: 2026-12-17, Rue du Molinel 45, 59000 Lille, FR
+Delivery: 2026-12-18, Avenue Louise 250, 1050 Brussels, BE
+Cargo: 10 pallets fruit juice cartons, 6,200 kg gross
+
+Merci,
+Claire Dubois
+Kestrel Beverages France SAS

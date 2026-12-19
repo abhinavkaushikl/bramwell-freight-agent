@@ -1,0 +1,19 @@
+From: Logistics <logistics@veldman-mfg.be>
+To: dispatch@bramwellfreight.example
+Date: Tue, 15 Dec 2026 09:20:00 +0100
+Subject: Order VM-2291 Zwijndrecht -> Rotterdam
+Attachment: attachments/packing-list-VM-2291.docx
+
+Dear Bramwell,
+
+Please book:
+
+Pickup: 2026-12-18, Scheldedijk 30, 2070 Zwijndrecht, BE
+Delivery: 2026-12-21, Maasvlakteweg 950, 3199 LZ Rotterdam, NL
+Cargo: 11 pallets of PVC compound, 7,700 kg gross
+
+Packing list attached (Word file).
+
+Kind regards,
+Pieter Claes
+Veldman Polymers Manufacturing BV

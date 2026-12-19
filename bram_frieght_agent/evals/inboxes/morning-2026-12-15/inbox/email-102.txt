@@ -1,0 +1,19 @@
+From: Dispatch Office <dispatch@alder-industrial.de>
+To: dispatch@bramwellfreight.example
+Date: Tue, 15 Dec 2026 07:02:00 +0100
+Subject: Booking Dortmund -> Duisburg, 16 Dec (same day)
+
+Good morning,
+
+please book a truck for tomorrow:
+
+Pickup: 2026-12-16, 06:00-08:00, Hafenstrasse 40, 44147 Dortmund, DE
+Delivery: 2026-12-16 (same day) to Am Stahlwerk 5, 47053 Duisburg, DE
+Cargo: 22 pallets cast steel gear housings
+Gross weight: 24,000 kg
+
+Handling: forklift unloading only, pallets must not be stacked.
+
+Kind regards
+Jonas Brandt
+Alder Industrial Components GmbH

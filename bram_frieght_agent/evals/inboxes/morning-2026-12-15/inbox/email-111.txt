@@ -1,0 +1,16 @@
+From: Jan Peeters <j.peeters@veldman-mfg.be>
+To: dispatch@bramwellfreight.example
+Date: Tue, 15 Dec 2026 08:05:00 +0100
+Subject: Film rolls Zwijndrecht -> Hoek
+
+Hello,
+
+I'm covering for our logistics desk today. Please book:
+
+Pickup: 2026-12-16, Scheldedijk 30, 2070 Zwijndrecht, BE
+Delivery: 2026-12-17, Industrieweg 7, 4542 NH Hoek, NL
+Cargo: 16 pallets of PE film rolls, 8,900 kg gross
+
+Regards,
+Jan Peeters
+Veldman Polymers Manufacturing BV

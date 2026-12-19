@@ -1,0 +1,16 @@
+From: Logistics <logistics@veldman-mfg.be>
+To: dispatch@bramwellfreight.example
+Date: Tue, 15 Dec 2026 07:38:00 +0100
+Subject: Transport request Zwijndrecht -> Ludwigshafen
+
+Dear Bramwell,
+
+Please book:
+
+Pickup: 2026-12-17, Scheldedijk 30, 2070 Zwijndrecht, BE
+Delivery: 2026-12-18, Chemiestrasse 12, 67059 Ludwigshafen, DE
+Cargo: 14 pallets of polypropylene granulate in big bags, net weight 9,800 kg
+
+Kind regards,
+Pieter Claes
+Veldman Polymers Manufacturing BV

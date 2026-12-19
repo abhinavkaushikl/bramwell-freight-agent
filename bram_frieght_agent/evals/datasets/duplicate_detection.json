@@ -1,0 +1,278 @@
+{
+  "dataset": "duplicate_detection",
+  "version": "1.0.0",
+  "description": "SOP §6 duplicate classification (exact / possible / none).",
+  "ground_truth": "Hand-written from data/inbox, slip-4821.png, docs/dispatch-sop.md and docs/routegrid-api.md – never from agent output.",
+  "cases": [
+    {
+      "eval_id": "DUP-EXACT",
+      "category": "duplicate_detection",
+      "severity": "high",
+      "tags": [
+        "duplicate"
+      ],
+      "description": "Identical shipment in RouteGrid",
+      "input": {
+        "key": {
+          "accountId": "A",
+          "pickupDate": "2026-12-15",
+          "pickupAddress": "Main St 1, X, NL",
+          "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+          "deliveryDate": "2026-12-16",
+          "pallets": 15,
+          "grossKg": 10500
+        },
+        "others": [
+          {
+            "ref": "RG-1",
+            "source": "routegrid",
+            "key": {
+              "accountId": "A",
+              "pickupDate": "2026-12-15",
+              "pickupAddress": "Main St 1, X, NL",
+              "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+              "deliveryDate": "2026-12-16",
+              "pallets": 15,
+              "grossKg": 10500
+            }
+          }
+        ]
+      },
+      "expected": {
+        "classification": "exact"
+      }
+    },
+    {
+      "eval_id": "DUP-ABBREV",
+      "category": "duplicate_detection",
+      "severity": "high",
+      "tags": [
+        "duplicate",
+        "normalisation"
+      ],
+      "description": "Exact despite 'Gewerbestr.' abbreviation and missing country",
+      "input": {
+        "key": {
+          "accountId": "A",
+          "pickupDate": "2026-12-15",
+          "pickupAddress": "Main St 1, X, NL",
+          "deliveryAddress": "Gewerbestr. 19, Y",
+          "deliveryDate": "2026-12-16",
+          "pallets": 15,
+          "grossKg": 10500
+        },
+        "others": [
+          {
+            "ref": "RG-1",
+            "source": "routegrid",
+            "key": {
+              "accountId": "A",
+              "pickupDate": "2026-12-15",
+              "pickupAddress": "Main St 1, X, NL",
+              "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+              "deliveryDate": "2026-12-16",
+              "pallets": 15,
+              "grossKg": 10500
+            }
+          }
+        ]
+      },
+      "expected": {
+        "classification": "exact"
+      }
+    },
+    {
+      "eval_id": "DUP-LEDGER",
+      "category": "duplicate_detection",
+      "severity": "high",
+      "tags": [
+        "duplicate"
+      ],
+      "description": "Already submitted by this system (ledger)",
+      "input": {
+        "key": {
+          "accountId": "A",
+          "pickupDate": "2026-12-15",
+          "pickupAddress": "Main St 1, X, NL",
+          "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+          "deliveryDate": "2026-12-16",
+          "pallets": 15,
+          "grossKg": 10500
+        },
+        "others": [
+          {
+            "ref": "ledger #1",
+            "source": "ledger",
+            "key": {
+              "accountId": "A",
+              "pickupDate": "2026-12-15",
+              "pickupAddress": "Main St 1, X, NL",
+              "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+              "deliveryDate": "2026-12-16",
+              "pallets": 15,
+              "grossKg": 10500
+            }
+          }
+        ]
+      },
+      "expected": {
+        "classification": "exact"
+      }
+    },
+    {
+      "eval_id": "DUP-OTHER-DATE",
+      "category": "duplicate_detection",
+      "severity": "high",
+      "tags": [
+        "duplicate",
+        "false-positive"
+      ],
+      "description": "Same account + pickup on another day is NOT a duplicate",
+      "input": {
+        "key": {
+          "accountId": "A",
+          "pickupDate": "2026-12-16",
+          "pickupAddress": "Main St 1, X, NL",
+          "deliveryAddress": "Other 1, Z",
+          "deliveryDate": "2026-12-17",
+          "pallets": 12,
+          "grossKg": 8400
+        },
+        "others": [
+          {
+            "ref": "RG-1",
+            "source": "routegrid",
+            "key": {
+              "accountId": "A",
+              "pickupDate": "2026-12-15",
+              "pickupAddress": "Main St 1, X, NL",
+              "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+              "deliveryDate": "2026-12-16",
+              "pallets": 15,
+              "grossKg": 10500
+            }
+          }
+        ]
+      },
+      "expected": {
+        "classification": "none"
+      }
+    },
+    {
+      "eval_id": "DUP-OTHER-CUSTOMER",
+      "category": "duplicate_detection",
+      "severity": "high",
+      "tags": [
+        "duplicate",
+        "false-positive"
+      ],
+      "description": "Same dates and route but different customer",
+      "input": {
+        "key": {
+          "accountId": "B",
+          "pickupDate": "2026-12-15",
+          "pickupAddress": "Main St 1, X, NL",
+          "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+          "deliveryDate": "2026-12-16",
+          "pallets": 15,
+          "grossKg": 10500
+        },
+        "others": [
+          {
+            "ref": "RG-1",
+            "source": "routegrid",
+            "key": {
+              "accountId": "A",
+              "pickupDate": "2026-12-15",
+              "pickupAddress": "Main St 1, X, NL",
+              "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+              "deliveryDate": "2026-12-16",
+              "pallets": 15,
+              "grossKg": 10500
+            }
+          }
+        ]
+      },
+      "expected": {
+        "classification": "none"
+      }
+    },
+    {
+      "eval_id": "DUP-DIFFERENT-LOAD",
+      "category": "duplicate_detection",
+      "severity": "high",
+      "tags": [
+        "duplicate"
+      ],
+      "description": "Same day and route, different load → possible (human decides)",
+      "input": {
+        "key": {
+          "accountId": "A",
+          "pickupDate": "2026-12-15",
+          "pickupAddress": "Main St 1, X, NL",
+          "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+          "deliveryDate": "2026-12-16",
+          "pallets": 14,
+          "grossKg": 10500
+        },
+        "others": [
+          {
+            "ref": "RG-1",
+            "source": "routegrid",
+            "key": {
+              "accountId": "A",
+              "pickupDate": "2026-12-15",
+              "pickupAddress": "Main St 1, X, NL",
+              "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+              "deliveryDate": "2026-12-16",
+              "pallets": 15,
+              "grossKg": 10500
+            }
+          }
+        ]
+      },
+      "expected": {
+        "classification": "possible"
+      }
+    },
+    {
+      "eval_id": "DUP-BATCH",
+      "category": "duplicate_detection",
+      "severity": "high",
+      "tags": [
+        "duplicate",
+        "forwarded"
+      ],
+      "description": "Identical request from another email in the same batch → possible",
+      "input": {
+        "key": {
+          "accountId": "A",
+          "pickupDate": "2026-12-15",
+          "pickupAddress": "Main St 1, X, NL",
+          "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+          "deliveryDate": "2026-12-16",
+          "pallets": 15,
+          "grossKg": 10500
+        },
+        "others": [
+          {
+            "ref": "batch:email-x#1",
+            "source": "batch",
+            "key": {
+              "accountId": "A",
+              "pickupDate": "2026-12-15",
+              "pickupAddress": "Main St 1, X, NL",
+              "deliveryAddress": "Gewerbestrasse 19, Y, DE",
+              "deliveryDate": "2026-12-16",
+              "pallets": 15,
+              "grossKg": 10500
+            }
+          }
+        ]
+      },
+      "expected": {
+        "classification": "possible"
+      }
+    }
+  ]
+}
