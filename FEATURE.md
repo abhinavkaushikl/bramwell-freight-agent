@@ -1,6 +1,6 @@
 # Bramwell Freight AI Booking Agent: features
 
-What the product offers today. Status was checked against the code on 2026-12-20. Detail and evidence: `CLAUDE.md` §11.
+What the product offers today. Status was checked against the code on 2026-12-20. Detail and evidence: `CLAUDE.md` §11. Overview, diagrams and screenshots: [`README.md`](README.md); how to run: [`RUN.md`](RUN.md).
 
 **Status key:**
 - **Available:** built and covered by automated tests.
@@ -28,14 +28,23 @@ On 2026-12-20 every page opened without errors in a headless browser. The pages 
 
 | Page | What it is for | Status |
 |---|---|---|
-| Command Centre | Work queue and request detail, with the evidence highlighted in the original email. | Available (API), browser-tested |
-| Communication Centre | Customer conversations linked to their booking requests (see below). | Available (API), browser-tested |
-| AI Booking Studio | Every email the reader read, what it extracted and what the rules decided. | Available (API) |
-| Approval Workspace | Decide what goes to RouteGrid. The server enforces who may do what. | Available (API) |
-| Activity & Audit | Append-only log of every AI read, rule decision, human action and RouteGrid call. | Available (API) |
-| Operations Monitor | Throughput, latency, failure rate, queue depth and decision time over time, with filters, table views and drill-down. | Available (API), browser-tested |
-| Agent Monitor | Evaluation runs, live traces, errors, judge insights and token usage. Cost appears once prices are configured. | Available (API) |
-| General | Demo sign-in, light and dark themes, keyboard use and mobile layouts. | Browser-tested |
+| [Command Centre](docs/assets/screenshots/02-command-centre.png) | Work queue and request detail, with the evidence highlighted in the original email. | Available (API), browser-tested |
+| [Communication Centre](docs/assets/screenshots/03-communication-centre.png) | Customer conversations linked to their booking requests (see below). | Available (API), browser-tested |
+| [AI Booking Studio](docs/assets/screenshots/04-booking-studio.png) | Every email the reader read, what it extracted and what the rules decided. | Available (API). At 1440 px wide, the status badge in the detail header is clipped at the right edge (seen 2026-12-20). |
+| [Approval Workspace](docs/assets/screenshots/05-approvals.png) | Decide what goes to RouteGrid. The server enforces who may do what. | Available (API) |
+| [Activity & Audit](docs/assets/screenshots/07-activity-audit.png) | Append-only log of every AI read, rule decision, human action and RouteGrid call. | Available (API) |
+| [Operations Monitor](docs/assets/screenshots/06-operations-monitor.png) | Throughput, latency, failure rate, queue depth and decision time over time, with filters, table views and drill-down. | Available (API), browser-tested |
+| [Agent Monitor](docs/assets/screenshots/08-agent-monitor.png) | Evaluation runs, live traces, errors, judge insights and token usage. Cost appears once prices are configured. | Available (API) |
+| General | [Demo sign-in](docs/assets/screenshots/01-sign-in.jpg), [light and dark themes](docs/assets/screenshots/09-command-centre-dark.png), keyboard use and mobile layouts. | Browser-tested |
+
+## Sign-in
+
+| Feature | Status |
+|---|---|
+| Demo sign-in (`AUTH_MODE=demo`, the default outside production): one local account checked server-side, HttpOnly session cookie, "keep me signed in" | Available |
+| Lockout after repeated failures (`AUTH_MAX_FAILURES`, `AUTH_LOCKOUT_MS`) | Available |
+| Production safety: the demo account is refused when `NODE_ENV=production`; `unconfigured` mode refuses every sign-in | Available |
+| Real identity provider, and booking roles taken from the session | **Not yet.** Booking actions take the role from the browser's role selector. |
 
 ## Communication Centre
 

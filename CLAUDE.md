@@ -33,7 +33,8 @@ People: **Dispatcher** (reviews, corrects, approves, asks customers), **Pieter V
 | `bram_frieght_agent/evals/inboxes/` | Extra test inboxes (e.g. `morning-2026-12-15`). New fixtures go here, never in `data/inbox/` |
 | `data/` | Source inbox, `accounts.csv`, `existing-bookings.json`. **Read-only reference data.** |
 | `docs/dispatch-sop.md`, `docs/routegrid-api.md`, `docs/kickoff-notes.md` | Authoritative client sources |
-| `docs/{requirements,architecture,engineering,operations,traceability}/` | Derived project docs |
+| `docs/{requirements,architecture,engineering,operations,traceability}/` | Derived project docs. Index: `docs/README.md` |
+| `docs/assets/screenshots/` | Real app screenshots used by `README.md` (captured 2026-12-20 on a scratch DB, recorded reader, fake RouteGrid; email addresses blurred). Re-capture them if the UI changes. |
 | `Agent_architecture.md` | Approved architecture / build plan |
 | `FEATURE.md` | Concise list of what the product offers, with status |
 | `bramwell-product-requirements.md`, `bramwell-success-metrics.md`, `business-and-product-understanding.md` | PRD, metrics, business baseline |
@@ -255,7 +256,6 @@ Statuses: Implemented and verified · Implemented, not verified · Partially imp
 | Test suite | 79/80 pass | `test/morning-inbox-2026-12-15.test.ts` fails: it expects 18 emails, but `evals/inboxes/morning-2026-12-15/` holds 21. Both came from commit `b3431dc`. Not reconciled yet: decide whether the test or the inbox is right. |
 
 **Known outdated docs (do not trust over code):**
-- `bram_frieght_agent/README.md` says 40 tests; there are 80. It also does not cover the monitors, evals or Communication Centre.
 - `bram_frieght_agent/docs/engineering/implementation-roadmap.md` §7 lists the metrics dashboard, activity page and authentication as deferred, but they now exist. Role trust is still client-side.
 - `bramwell-product-requirements.md` "Known gap" says `docs/routegrid-api.md` was not reviewed, but the implementation follows it.
 
@@ -272,6 +272,7 @@ Run from `bram_frieght_agent/`. Every command below exists in a `package.json`.
 | Tests (all are Vitest unit/e2e, API only) | `npm test` |
 | Typecheck (API + web) | `npm run typecheck` |
 | Run batch from CLI | `npm run batch` |
+| Dev servers on the second test inbox (`evals/inboxes/morning-2026-12-15`, recorded reader, own DB) | `npm run dev:inbox-1215` |
 | Re-record reader fixtures (live, needs key, sends data to Anthropic) | `npm run record` |
 | Production web build | `npm run build -w apps/web` |
 | Check the Anthropic key (one live call) | `npm run test:anthropic` |

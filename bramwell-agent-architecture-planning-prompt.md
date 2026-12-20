@@ -10,6 +10,8 @@ Your goal is to produce a complete, understandable, evidence-based architecture 
 
 Do not write application code in this task.
 
+> **Repository context (updated 2026-12-20).** The application built from this plan now exists in `bram_frieght_agent/`, and `Agent_architecture.md` already exists. If you re-run this prompt, preserve the approved content of `Agent_architecture.md`. Treat the running code, tests and `FEATURE.md` as evidence of what is *built*, and the design documents as evidence of what is *intended*; never present planned work as built. The paths below are the real ones in this repository.
+
 ## Working personas you must adopt
 
 You will work through this task wearing several hats. Switch between them deliberately, and state in `Agent_architecture.md` which persona's lens produced each major section. Each persona is defined below; do not adopt a persona that is not listed here.
@@ -31,40 +33,60 @@ These are working lenses for you, not people at Bramwell and not AI agents in th
 
 # 1. Read all project sources before designing anything
 
-First, inspect the project structure and build a source inventory. Then read and understand the files below. Use Claude Code's `@` file references to bring the named files into context. If a file is in a different folder or has a slightly different filename, locate the actual file and use its real path. Do not silently skip a source.
+First, inspect the project structure and build a source inventory. Then read and understand the files below. Use Claude Code's `@` file references to bring the named files into context. The paths below were checked against the repository; if one has moved, locate the actual file and use its real path. Do not silently skip a source.
+
+**Source map (real paths, repository root):**
+
+| Source | Path | Authority |
+|---|---|---|
+| Assignment brief | `ASSIGNMENT.md` | Client brief |
+| Kickoff notes | `docs/kickoff-notes.md` | Stakeholder intent (source rank 3) |
+| Dispatch SOP | `docs/dispatch-sop.md` | Business rules (source rank 1) |
+| RouteGrid API contract | `docs/routegrid-api.md` | Integration contract (source rank 2). There is no separate `routegrid.md`. |
+| Customer accounts | `data/accounts.csv` | Snapshot export of 2026-12-14. **Schema only** (see D). |
+| Existing bookings | `data/existing-bookings.json` | Snapshot export of 2026-12-14 |
+| Booking emails | `data/inbox/email-01.txt` … `data/inbox/email-09.txt` | Client sample inbox |
+| Customer attachment | `data/inbox/attachments/slip-4821.png` | Warehouse loading slip referenced by `email-09.txt` |
+| Business understanding | `business-and-product-understanding.md` | Derived, approved baseline |
+| PRD | `bramwell-product-requirements.md` | Derived, approved baseline |
+| Success metrics | `bramwell-success-metrics.md` | Derived, approved baseline |
+| Project README | `README.md` | Now describes the built product. Its *Glossary and client source files* section keeps the client's original glossary and file list. |
+
+Sources rank 1–4 win over the derived documents when they conflict. Record every conflict instead of resolving it.
+
+**Not requirement evidence:** `docs/assets/screenshots/*` (screenshots of the built app) and `bram_frieght_agent/evals/inboxes/**` (test fixtures written by the project team, not by the client). Mention them only as such.
 
 ## A. Core business and product documents
 
-- `@bramwell-business-and-product-understanding.md`
+- `@business-and-product-understanding.md`
 - `@bramwell-product-requirements.md`
-- `@Agent_architecture.md` (only if it already exists; preserve useful approved content)
-- The success metrics document, or the success-metrics section inside `@bramwell-product-requirements.md`
+- `@bramwell-success-metrics.md`
+- `@Agent_architecture.md` (it exists; preserve useful approved content)
 
 ## B. Assignment and stakeholder context
 
-- `@assignment.md`
-- `@kickoff-notes.md` (or `@docs/kickoff-notes.md`, depending on the actual project path)
-- `@README.md`
+- `@ASSIGNMENT.md`
+- `@docs/kickoff-notes.md`
+- `@README.md` (for the client context, use its *Glossary and client source files* section)
 
 ## C. Dispatch rules and RouteGrid documentation
 
-- `@dispatch-sop.md` (or `@docs/dispatch-sop.md`)
-- `@routegrid.md`
-- `@routegrid-api.md` (or the actual RouteGrid API document under `@docs/`)
+- `@docs/dispatch-sop.md`
+- `@docs/routegrid-api.md`
 
-If both `routegrid.md` and `routegrid-api.md` exist, read both and identify which contains business-level information and which defines the API contract. Do not assume they are interchangeable.
+`docs/routegrid-api.md` is the only RouteGrid document. It defines the API contract, including limits and errors. Business-level RouteGrid context (instability in the morning, sandbox access) comes from `docs/kickoff-notes.md`.
 
 ## D. Customer and booking data
 
-- `accounts.csv` — **schema only; do not use an `@accounts.csv` file expansion or read its data rows**. Use this header as the complete field reference:
+- `data/accounts.csv` — **schema only; do not use an `@data/accounts.csv` file expansion or read its data rows**. Use this header as the complete field reference:
   `account_id,company_name,city,country,status,contact_email`
-- `@existing-bookings.json`
+- `@data/existing-bookings.json`
 
 Use only the CSV header listed above. Do not inspect, open, load, quote, or analyse any CSV data rows. Explain only what the declared fields are intended to represent.
 
 ## E. All booking emails
 
-Read **all nine booking email files** in the project, not just a sample. Use `@` references for each actual email file. If the emails are stored in a folder, inspect the folder and reference each file using its actual path.
+Read **all nine booking email files**, not just a sample: `@data/inbox/email-01.txt` through `@data/inbox/email-09.txt`. Attachments referenced by the emails are in `data/inbox/attachments/`.
 
 For every email, understand:
 - Sender and recipient, where available.
@@ -104,7 +126,7 @@ For each attachment:
 - Do not treat a loading slip or scale ticket as proof that a RouteGrid booking has been created.
 - Do not infer fields that the document does not show (for example, do not infer a pickup date if it is absent).
 
-For the supplied warehouse loading slip image, use it as a reference example of the attachment type and information the product should understand. Inspect it with Claude vision if it is accessible. Identify document-level fields such as shipper, destination, cargo description, pallet/unit count, gross weight, tare/net weight where stated, dispatch/scale references, weighing timestamp, and carrier handling instructions. Do not assume every booking includes this document or that every field on it is mandatory.
+For the supplied warehouse loading slip image (`data/inbox/attachments/slip-4821.png`, attached to `email-09.txt`), use it as a reference example of the attachment type and information the product should understand. Inspect it with Claude vision if it is accessible. Identify document-level fields such as shipper, destination, cargo description, pallet/unit count, gross weight, tare/net weight where stated, dispatch/scale references, weighing timestamp, and carrier handling instructions. Do not assume every booking includes this document or that every field on it is mandatory.
 
 Do not invent any field value that is absent from the email or attachment.
 
@@ -113,7 +135,9 @@ Do not invent any field value that is absent from the email or attachment.
 Inspect **all project `.png`, `.jpg`, `.jpeg`, and `.webp` files** that contain assignment material, screenshots, diagrams, sample emails, booking evidence, process descriptions, UI references, or customer shipment attachments. Use `@` references for the actual paths.
 
 Also inspect the supplied reference attachment:
-- `@warehouse-loading-slip-reference.webp` — if this file is not already in the project workspace, first ask the user to place the supplied image in the project root using this filename, or use the exact path where the user has placed it. Do not claim to have inspected it if Claude Code cannot access it.
+- `@data/inbox/attachments/slip-4821.png`, the warehouse loading slip attached to `email-09.txt`. It is the only client-supplied image. If it cannot be opened, say so; do not claim to have inspected it.
+
+Other images in the repository are **not** client evidence: `docs/assets/screenshots/*` show the built app, and `bram_frieght_agent/evals/inboxes/morning-2026-12-15/inbox/attachments/loading-list-BT-5521.png` is a test fixture written by the project team.
 
 Do not ignore an image because its content is not searchable as text. Use the configured **Claude vision-capable model** to inspect the actual image pixels. Do not rely only on filenames, metadata, surrounding text, or a text-only extraction.
 
@@ -187,7 +211,7 @@ Create a concise but useful data-understanding section.
 
 ## Accounts CSV — schema only
 
-Do **not** open, read, load, or analyse the data rows in `accounts.csv`. Do not use `@accounts.csv` to expand the file into Claude's context. Use only this header/schema:
+Do **not** open, read, load, or analyse the data rows in `data/accounts.csv`. Do not use `@data/accounts.csv` to expand the file into Claude's context. Use only this header/schema:
 
 `account_id,company_name,city,country,status,contact_email`
 
@@ -207,7 +231,7 @@ Do not assume company-name similarity alone is sufficient for account matching. 
 
 ## Existing bookings JSON
 
-Inspect `@existing-bookings.json` and document:
+Inspect `@data/existing-bookings.json` and document:
 - The record structure and available fields.
 - Which fields support duplicate checks.
 - What information is missing for reliable duplicate identification.
@@ -338,7 +362,7 @@ Include:
 
 # 7. RouteGrid integration and safe booking execution
 
-Use the real RouteGrid documentation, especially `@routegrid.md` and/or `@routegrid-api.md`, plus the dispatch constraints.
+Use the real RouteGrid contract, `@docs/routegrid-api.md`, plus the dispatch constraints in `@docs/dispatch-sop.md` and the RouteGrid context in `@docs/kickoff-notes.md`.
 
 Explicitly address:
 - Account lookup.
@@ -630,6 +654,19 @@ Create or update `Agent_architecture.md` in the project root with:
 
 Write in clear, simple English. Explain technical terms. Use tables and diagrams where they make the design easier to understand.
 
+**Label every important statement** with one of these, and keep the labels consistent across the document:
+
+| Label | Meaning | Must include |
+|---|---|---|
+| **Fact** | Stated in a source | The source file and section, email, JSON field or image |
+| **Assumption** | Believed true, not confirmed | Why it is assumed, and who can confirm it |
+| **Proposal** | A design choice made in this document | The reason, and the alternative rejected |
+| **Open decision** | Belongs to a stakeholder and is not yet made | The owner (e.g. Hannah, Tom, Pieter) and the interim default, if any |
+
+An interim default is a proposal, never a decision. Do not mark an open decision as resolved without evidence.
+
+**Protect data:** never include API keys, tokens, `.env` contents, `data/accounts.csv` rows, real contact email addresses, or more of `data/existing-bookings.json` than its structure and the fields a design point needs. Use fictional placeholders such as `CUSTOMER_A` or `account@example.test`.
+
 Preserve existing approved architecture content if the file already exists. Do not modify the PRD, business understanding, assignment, source data, or other documents.
 
 ---
@@ -640,7 +677,10 @@ Before finishing, verify:
 
 - Every required source was reviewed or explicitly marked missing.
 - All nine booking emails were assessed individually, subject to the project's data-access rules.
-- Relevant email image/PDF attachments, including the supplied loading-slip reference, were inspected with Claude vision where accessible.
+- Relevant email image/PDF attachments, including `data/inbox/attachments/slip-4821.png`, were inspected with Claude vision where accessible.
+- Every important statement is labelled Fact (with source), Assumption, Proposal or Open decision.
+- No secrets, `.env` contents, account rows or real contact addresses appear in the document.
+- Product screenshots and project test fixtures were not used as client requirement evidence.
 - Claude vision extraction, field-level provenance, and email/attachment conflict handling are explicitly designed.
 - The account CSV header/schema was used only; no account data rows were opened, loaded, or analysed.
 - The JSON structure was inspected, not assumed, and sensitive row-level values were not copied into the architecture document.
