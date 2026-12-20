@@ -1,13 +1,25 @@
+<a id="readme-top"></a>
+
 <div align="center">
 
-# Bramwell Freight · AI Booking Agent
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
+  <img src="docs/assets/banner-light.svg" width="100%" alt="Bramwell Freight AI Booking Agent: a truck carries a booking request from the inbox, through the Claude reader, SOP checks and the duplicate check, waits at a barrier until a person approves, and delivers to the RouteGrid depot. Escalations branch off to Pieter.">
+</picture>
 
-**Turns the morning booking inbox into checked, explainable RouteGrid bookings, with a person in control of every booking.**
+<br>
+<br>
 
-![Node](https://img.shields.io/badge/node-%E2%89%A5%2022.5-339933?logo=node.js&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![Evals](https://img.shields.io/badge/evals-53%2F53%20passing-brightgreen)
+[![One LLM agent: the Shipment Reader](https://img.shields.io/badge/LLM_agents-1_%C2%B7_Shipment_Reader-7C5CFF?style=flat-square&logo=claude&logoColor=white&labelColor=0E1530)](#agent-architecture-one-reader-everything-else-deterministic)
+[![Human in the loop: approval-first](https://img.shields.io/badge/human_in_the_loop-approval--first-D93B87?style=flat-square&labelColor=0E1530)](#operating-it-safely)
+[![Evals: 53 of 53 passing](https://img.shields.io/badge/evals-53%2F53_passing-0B9773?style=flat-square&labelColor=0E1530)](#testing-and-evaluation)
+[![TypeScript, React 19, Node 22.5 or later](https://img.shields.io/badge/TypeScript-React_19_%C2%B7_Node_%E2%89%A522.5-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=0E1530)](#quick-start)
+[![Last commit](https://img.shields.io/github/last-commit/abhinavkaushikl/bramwell-freight-agent?style=flat-square&label=last%20commit&labelColor=0E1530&color=7C5CFF)](https://github.com/abhinavkaushikl/bramwell-freight-agent/commits)
+
+**[Quick start](#quick-start)** &nbsp;·&nbsp; [The problem](#the-problem) &nbsp;·&nbsp; [How it works](#how-it-works-end-to-end) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Screenshots](#screenshots) &nbsp;·&nbsp; [Safety](#operating-it-safely) &nbsp;·&nbsp; [Docs](#documentation-map)
+
+<br>
 
 <img src="docs/assets/screenshots/02-command-centre.png" alt="Command Centre after the morning batch: ten booking requests in a priority queue, with the selected request escalated to Pieter for dangerous goods and overweight" width="900">
 

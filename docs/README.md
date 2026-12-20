@@ -94,6 +94,7 @@ When documents disagree, this order applies. Conflicts are recorded in [`traceab
 
 | Folder | What it holds |
 |---|---|
+| [`assets/banner-dark.svg`](assets/banner-dark.svg) · [`assets/banner-light.svg`](assets/banner-light.svg) | Animated README banner (a truck carries a booking through the pipeline). Pure SVG + CSS; honours reduced motion. Regenerate with `python3 docs/assets/make_banner.py docs/assets` |
 | [`assets/screenshots/`](assets/screenshots/) | Real screenshots of the running app (2026-12-20, 1440 × 900, recorded reader, local RouteGrid, scratch database; email addresses blurred) |
 
 ## Working documents
