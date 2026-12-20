@@ -7,7 +7,6 @@
 ![Node](https://img.shields.io/badge/node-%E2%89%A5%2022.5-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![Tests](https://img.shields.io/badge/tests-79%2F80%20passing-yellow)
 ![Evals](https://img.shields.io/badge/evals-53%2F53%20passing-brightgreen)
 
 <img src="docs/assets/screenshots/02-command-centre.png" alt="Command Centre after the morning batch: ten booking requests in a priority queue, with the selected request escalated to Pieter for dangerous goods and overweight" width="900">
