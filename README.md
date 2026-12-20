@@ -38,9 +38,3 @@ The inbox in `data/inbox/` was exported on **Monday, 14 December 2026** (`2026-1
 | `data/existing-bookings.json` | Bookings already confirmed in RouteGrid on Monday morning |
 | `data/inbox/email-*.txt` | Nine emails from Monday morning (`2026-12-14`) |
 | `data/inbox/attachments/` | Attachment files referenced by emails in the inbox |
-
-## API keys
-
-Use your own LLM API key (any provider, or a local model), or open our temporary Anthropic API key here: [link removed]. Please use the provided key only inside the booking agent you build, not for your coding tool.
-
-Keep any LLM API keys in `.env`. It is already listed in `.gitignore`, so your keys will not be committed when you hand in your work.

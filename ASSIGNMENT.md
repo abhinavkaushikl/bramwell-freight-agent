@@ -20,7 +20,7 @@ Build a working first version of:
 **Setup and choices**
 
 - **Start from scratch:** There is no starter code. We recommend TypeScript, Node.js and React, with no external database or cloud setup required locally. The architecture and interface are yours to choose.
-- **LLM provider:** Use whichever model provider and API key you already have (OpenAI, Anthropic, Gemini or local), or open our temporary Anthropic API key here: [link removed] (please use it only for the booking agent you build, not for your coding tool). Put keys in `.env`, which is already in `.gitignore`, so they are never committed.
+- **LLM provider:** Use whichever model provider and API key you already have (OpenAI, Anthropic, Gemini or local). Put keys in `.env`, which is already in `.gitignore`, so they are never committed.
 - **Open questions:** Where the kickoff notes leave a product decision open, pick a direction for v1 and note what you assumed.
 - **Checks and run instructions:** Add automated tests or checks for the behavior you think matters most, and include short instructions in `README.md` (or `RUN.md`) for how to run the app and tests locally.
 
