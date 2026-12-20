@@ -94,7 +94,7 @@ When documents disagree, this order applies. Conflicts are recorded in [`traceab
 
 | Folder | What it holds |
 |---|---|
-| [`assets/screenshots/`](assets/screenshots/) | Real screenshots of the running app (2026-12-20, 1440 × 900, recorded reader, fake RouteGrid, scratch database; email addresses blurred) |
+| [`assets/screenshots/`](assets/screenshots/) | Real screenshots of the running app (2026-12-20, 1440 × 900, recorded reader, local RouteGrid, scratch database; email addresses blurred) |
 
 ## Working documents
 

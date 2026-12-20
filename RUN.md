@@ -33,7 +33,7 @@ On start the API logs its mode, for example `reader: recorded fixtures (evals/fi
 ## A guided demo
 
 1. Sign in, then click **Run morning batch** in **Command Centre**. The nine emails become ten requests (email 02 asks for two trucks).
-2. **Approvals → Ready to approve:** approve email 01. The fake RouteGrid returns a booking ID and the request shows **Confirmed**.
+2. **Approvals → Ready to approve:** approve email 01. The local RouteGrid returns a booking ID and the request shows **Confirmed**.
 3. **AI Booking Studio → email 09:** compare the values read from the loading-slip photo (`slip-4821.png`) with the image, then confirm or correct them.
 4. **Communication Centre:** open email 04's thread, click **Reply** and pick the suggested missing-information questions. **Add to outbox** stores the reply; **nothing is emailed**.
 5. **Profile menu (top right) → Pieter · Ops lead:** open emails 06 and 07 in the escalation queue. Only Pieter can release or close them.
@@ -49,7 +49,7 @@ npm run typecheck           # strict TypeScript, API + web
 npm run build -w apps/web   # production web build into apps/web/dist (git-ignored)
 ```
 
-Tests always use the recorded reader and the fake RouteGrid. They never call Anthropic or a real RouteGrid.
+Tests always use the recorded reader and the local RouteGrid. They never call Anthropic or a real RouteGrid.
 
 **Known state (2026-12-20):** 79 of 80 tests pass. `test/morning-inbox-2026-12-15.test.ts` fails because it expects 18 emails, while `evals/inboxes/morning-2026-12-15/` holds 21. This mismatch is pre-existing and has not been resolved: someone still needs to decide whether the test or the inbox is right. There are no browser or UI tests.
 
@@ -64,11 +64,11 @@ DB_PATH=/tmp/bramwell-evals.sqlite npx tsx scripts/runEvals.ts --datasets=danger
 DB_PATH=/tmp/bramwell-evals.sqlite npx tsx scripts/runEvals.ts --live                     # live reader: sends emails to Anthropic
 ```
 
-Each case runs in an isolated in-memory pipeline against the fake RouteGrid. Any critical failure gives exit code 1. Last run, 2026-12-20: **53/53 pass, 0 critical** (recorded reader). Runs can also be started and compared in **Agent Monitor → Evaluations**.
+Each case runs in an isolated in-memory pipeline against the local RouteGrid. Any critical failure gives exit code 1. Last run, 2026-12-20: **53/53 pass, 0 critical** (recorded reader). Runs can also be started and compared in **Agent Monitor → Evaluations**.
 
 ## Failure-path demos
 
-The fake RouteGrid can be scripted. Outcomes are consumed in order, one per call.
+The local RouteGrid can be scripted to return failures. Outcomes are consumed in order, one per call.
 
 ```bash
 FAKE_ROUTEGRID_SCENARIO=503_saved npm run dev   # approve → "Outcome unknown" → reconciliation finds it → Confirmed, one booking
@@ -108,9 +108,9 @@ Source of truth: [`bram_frieght_agent/.env.example`](bram_frieght_agent/.env.exa
 | `ANTHROPIC_API_KEY` | empty | Turns on the live reader |
 | `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | Reader model |
 | `READER_MODE` | `live` with a key, else `recorded` | `recorded` reads `evals/fixtures/` |
-| `ROUTEGRID_MODE` | `fake` | `http` = real adapter (unverified; never in tests or evals) |
+| `ROUTEGRID_MODE` | `fake` (the local RouteGrid) | `http` = real adapter (unverified; never in tests or evals) |
 | `ROUTEGRID_BASE_URL`, `ROUTEGRID_TOKEN` | empty | HTTP adapter only |
-| `FAKE_ROUTEGRID_SCENARIO` | empty | Scripts the fake (see above) |
+| `FAKE_ROUTEGRID_SCENARIO` | empty | Scripts the local RouteGrid's responses (see above) |
 | `ROUTEGRID_RATE_LIMIT` | `18` per minute | Kept under the contract's 20 |
 | `RECONCILE_ATTEMPTS`, `RECONCILE_DELAY_MS` | `3`, `1500` | Reconciliation `GET` loop after an uncertain outcome |
 | `APPROVAL_MODE` | `approval` | OD-01 interim default; `straight_through` skips the gate |

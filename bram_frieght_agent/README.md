@@ -14,11 +14,11 @@ Requires Node ≥ 22.5, for the built-in `node:sqlite` (developed on Node 24).
 ```bash
 npm install
 npm run dev         # API http://localhost:3001 · app http://localhost:5173 (demo sign-in, default admin/admin)
-npm test            # 80 Vitest tests, offline (recorded reader + fake RouteGrid)
+npm test            # 80 Vitest tests, offline (recorded reader + local RouteGrid)
 npm run typecheck   # strict TypeScript, API + web
 ```
 
-In the app: sign in, click **Run morning batch**, and work through the queues. Switch the role to **Pieter · Ops lead** in the profile menu to act on escalations. Approve email 01 to see a booking confirmed in the **fake** RouteGrid. To reset, stop the server and delete `.data/`.
+In the app: sign in, click **Run morning batch**, and work through the queues. Switch the role to **Pieter · Ops lead** in the profile menu to act on escalations. Approve email 01 to see a booking confirmed in the **local** RouteGrid. To reset, stop the server and delete `.data/`.
 
 **Test status (2026-12-20):** 79 of 80 pass. The one failure, `test/morning-inbox-2026-12-15.test.ts`, expects 18 emails, but `evals/inboxes/morning-2026-12-15/` holds 21. It is a pre-existing mismatch and has not been resolved. The eval suite passes 53/53, with 0 critical failures (see [`../RUN.md`](../RUN.md#evaluation-suite)).
 
@@ -78,7 +78,7 @@ apps/api/src
   intake                    email parsing, attachment sniffing, checksums
   services                  normalize, reconciler, accountMatcher, rulesEngine, duplicateService, notesBuilder, referenceData
   orchestrator              state machine (+ role matrix), orchestrator (batch phases, review actions)
-  integrations/routegrid    interface, fake simulator, HTTP adapter, rate limiter + submission worker
+  integrations/routegrid    interface, local RouteGrid (fakeRouteGrid.ts), HTTP adapter, rate limiter + submission worker
   repositories/db.ts        SQLite schema and store (requests, append-only events, ledger, usage, evals, mail)
   auth                      demo sign-in, sessions, lockout
   mail                      conversations, threads, suggestions, drafting (off by default), outbox

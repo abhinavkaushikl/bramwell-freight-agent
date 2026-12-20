@@ -9,7 +9,6 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Tests](https://img.shields.io/badge/tests-79%2F80%20passing-yellow)
 ![Evals](https://img.shields.io/badge/evals-53%2F53%20passing-brightgreen)
-![RouteGrid](https://img.shields.io/badge/RouteGrid-fake%20simulator%20only-lightgrey)
 
 <img src="docs/assets/screenshots/02-command-centre.png" alt="Command Centre after the morning batch: ten booking requests in a priority queue, with the selected request escalated to Pieter for dangerous goods and overweight" width="900">
 
@@ -190,7 +189,7 @@ flowchart TB
   DB[("SQLite<br/>batches · emails · requests · events<br/>ledger · llm_usage · eval_runs · mail_*")]
   CLAUDE(["Anthropic API<br/>live mode only"])
   FIX[("evals/fixtures<br/>recorded reader outputs")]
-  RG[("RouteGrid<br/>fakeRouteGrid.ts default<br/>httpRouteGrid.ts unverified")]
+  RG[("RouteGrid<br/>local, built in (default)<br/>HTTP adapter, unverified")]
   DATA[("data/<br/>inbox · accounts.csv · existing-bookings.json")]
 
   UI -->|"/api/*, session cookie"| AUTH --> ROUTES
@@ -308,7 +307,7 @@ Status key: ✅ built and covered by automated tests · 🧪 built, checked by h
 | Pipeline | Duplicate check against snapshot, ledger and same batch | ✅ |
 | Pipeline | Drafted customer questions for missing details | ✅ |
 | Booking | Approval gate (approval-first interim default) | ✅ |
-| Booking | Safe submission: ledger, rate limit, reconciliation | ✅ against the **fake** RouteGrid |
+| Booking | Safe submission: ledger, rate limit, reconciliation | ✅ against the **local** RouteGrid |
 | Booking | Real RouteGrid HTTP adapter | Built, **never run** against a real server (sandbox not open) |
 | App | Demo sign-in: HttpOnly session cookie, lockout after repeated failures | ✅ |
 | App | 7 pages, light and dark themes, keyboard focus, reduced motion | 🧪 (no automated UI tests) |
@@ -325,7 +324,7 @@ Status key: ✅ built and covered by automated tests · 🧪 built, checked by h
 
 ## Screenshots
 
-Real screenshots of the running app, captured on 2026-12-20 at 1440 × 900. Setup: recorded reader, fake RouteGrid, demo sign-in, a fresh scratch database after **Run morning batch** and one eval run. All customer data is the fictional sample data supplied with the assignment. Email addresses are blurred.
+Real screenshots of the running app, captured on 2026-12-20 at 1440 × 900. Setup: recorded reader, local RouteGrid, demo sign-in, a fresh scratch database after **Run morning batch** and one eval run. All customer data is the fictional sample data supplied with the assignment. Email addresses are blurred.
 
 | | |
 |---|---|
@@ -349,7 +348,7 @@ npm run dev          # API on http://localhost:3001 · app on http://localhost:5
 
 1. Open **http://localhost:5173** and sign in with the local demo account. It defaults to `admin` / `admin` unless `DEMO_USERNAME` / `DEMO_PASSWORD` are set, and it is refused in production.
 2. Click **Run morning batch** in Command Centre.
-3. Work through the queues. Use the profile menu (top right) to switch the role to **Pieter · Ops lead** for escalations. Approve email 01 to see a booking confirmed in the **fake** RouteGrid.
+3. Work through the queues. Use the profile menu (top right) to switch the role to **Pieter · Ops lead** for escalations. Approve email 01 to see a booking confirmed in the **local** RouteGrid.
 4. **Reset:** stop the server and delete `bram_frieght_agent/.data/`.
 
 Without an API key the reader uses the **recorded** outputs in `evals/fixtures/`, so the whole demo runs offline. Full run guide, failure-path demos and troubleshooting: [`RUN.md`](RUN.md).
@@ -363,8 +362,8 @@ Copy [`bram_frieght_agent/.env.example`](bram_frieght_agent/.env.example) to `.e
 | `ANTHROPIC_API_KEY` | empty | Turns on the live Shipment Reader. Live mode **sends customer email content to Anthropic**. |
 | `READER_MODE` | `live` if a key is set, else `recorded` | Force `recorded` for deterministic runs |
 | `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | Reader model |
-| `ROUTEGRID_MODE` | `fake` | `http` uses the unverified real adapter. Never used in tests or evals. |
-| `FAKE_ROUTEGRID_SCENARIO` | empty | Scripts the fake, e.g. `503_saved`, `503_lost`, `429,201` |
+| `ROUTEGRID_MODE` | `fake` (the local RouteGrid) | `http` uses the unverified real adapter. Never used in tests or evals. |
+| `FAKE_ROUTEGRID_SCENARIO` | empty | Scripts the local RouteGrid's responses, e.g. `503_saved`, `503_lost`, `429,201` |
 | `APPROVAL_MODE` | `approval` | OD-01, interim. `straight_through` skips the approval gate. |
 | `PIETER_CAN_RELEASE` · `GROSS_WEIGHT_POLICY` · `DG_NEGATIVE_MENTIONS` · `NOTES_REQUEST_REF` | `true` · `lenient_with_warning` · `escalate` · `false` | Other interim decision switches (OD-02, OD-07, OD-09, AD-12) |
 | `AUTH_MODE` | `demo` outside production, `unconfigured` in production | `off` opens the API (local tooling only) |
@@ -409,7 +408,7 @@ The golden rule: **if the screen says "Outcome unknown", do not rebook by hand.*
 - Missing or unclear details are **never guessed**. Questions are drafted, and a dispatcher sends them.
 - Email-versus-attachment disagreements are **shown**, never silently merged.
 - "Confirmed" always carries a RouteGrid booking ID.
-- Use **`ROUTEGRID_MODE=fake`** for development, tests, evals and demos.
+- Use the local RouteGrid (**`ROUTEGRID_MODE=fake`**, the default) for development, tests, evals and demos.
 
 Situation-by-situation guide for dispatchers: [`docs/operations/runbook.md`](docs/operations/runbook.md).
 
@@ -431,7 +430,7 @@ More: [`RUN.md`](RUN.md#troubleshooting).
 Stated plainly, so nobody relies on something that is not there:
 
 - **No email is sent.** Replies go to an outbox, and dispatchers copy them into their mail client.
-- **No live RouteGrid.** Only the fake simulator has been exercised. The HTTP adapter has never run against a real server.
+- **No live RouteGrid.** Bookings go to a local RouteGrid built into the app, which follows `docs/routegrid-api.md`. The HTTP adapter for the real RouteGrid has never run against a real server, because the sandbox is not open yet.
 - **The live Claude reader is not verified.** The reader fixtures are hand-authored, not recorded from live runs.
 - **Roles are trusted from the browser** for booking actions. The server enforces the role matrix, but takes the role from the request body.
 - **No automated UI tests**, no alerting, no parent/child trace spans and no safe replay tooling.

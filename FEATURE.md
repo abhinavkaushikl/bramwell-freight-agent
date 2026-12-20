@@ -19,7 +19,7 @@ What the product offers today. Status was checked against the code on 2026-12-20
 | Duplicate check | Compares against the RouteGrid export, the booking ledger and the same batch. | Available |
 | Outcome routing | Each request becomes one of: needs customer info, dispatcher review, escalated to Pieter, already booked, awaiting approval or not a booking. | Available |
 | Customer questions | Drafts the questions for missing or unclear details. A dispatcher sends them. | Available |
-| Safe RouteGrid booking | Approval first and rate-limited. A write-ahead ledger prevents double bookings, nothing is blindly retried, and uncertain results are reconciled. | Available against the fake RouteGrid. The real sandbox is not open yet. |
+| Safe RouteGrid booking | Approval first and rate-limited. A write-ahead ledger prevents double bookings, nothing is blindly retried, and uncertain results are reconciled. | Available against the local RouteGrid built into the app. The real sandbox is not open yet. |
 | RouteGrid notes | Driver notes, handling requirements and PO go into the booking notes. | Available |
 
 ## Dispatcher app
